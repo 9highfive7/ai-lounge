@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claude大全</title>
+<meta name="claude:search" content="Claude大全。AnthropicのAI「Claude」を日本語でまとめた非公式の図解百科。モデル図鑑、性能比較、年表、製品一覧、料金とAPI費用の計算、仕組みの図解、Claude Codeのコマンド辞典、プロンプト作成、安全方針、用語集、クイズを収録。臙脂色の百科事典ふうデザイン。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kaisei+Tokumin:wght@500;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--cloth:#7d1538;--cloth2:#5b0c27;--gold:#f7b500;
+--bg:light-dark(#fff,#1d1115);--ink:light-dark(#21161a,#f3e9ec);--sub:light-dark(#655158,#c3aeb5);
+--rule:light-dark(#dccfd3,#4a333b);--tint:light-dark(#f7eff1,#2a1920);--key:light-dark(#7d1538,#ff9db8);
+--bar:light-dark(#7d1538,#e0668a);--bar2:light-dark(#c3b3b8,#6d545c);--bar3:light-dark(#d58ba2,#a34866);
+--ok:light-dark(#17694a,#7fd6b0);
+--disp:"Kaisei Tokumin","Hiragino Mincho ProN","Yu Mincho",serif;
+--text:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;
+--code:ui-monospace,SFMono-Regular,Consolas,"Hiragino Sans",monospace;--tab:0px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:116px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 var(--text);overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,h3,p,ul,ol,dl,dd,figure,pre{margin:0}ul,ol{padding-left:1.4em}
+h2,h3{text-wrap:balance}h3{word-break:auto-phrase}
+a{color:var(--key);text-underline-offset:.18em}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+code{font-family:var(--code);font-size:.94em;overflow-wrap:anywhere}
+pre{overflow-x:auto;background:var(--cloth2);color:#fff;padding:20px;border-radius:4px;line-height:1.6;font:14px/1.65 var(--code)}
+pre code{font-size:1em;overflow-wrap:normal}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.wrap{max-width:1200px;margin:auto;padding-inline:20px}
+
+/* 上部の帯と爪見出し */
+.top{position:sticky;top:0;z-index:20;background:var(--cloth);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:16px;height:56px}
+.top .name{font:800 20px/1 var(--disp);color:#fff;text-decoration:none;white-space:nowrap}
+.find{margin-left:auto;display:flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border:1px solid #ffffff80;background:none;color:#fff;border-radius:3px}
+.find:hover{background:#ffffff1f}
+.find kbd{font:13px/1 var(--code);border:1px solid #ffffff80;padding:3px 6px;border-radius:3px}
+.tabs{background:var(--cloth2);overflow-x:auto;scrollbar-width:none}
+.tabs ol{display:flex;list-style:none;padding:0 12px;margin:0}
+.tabs li{flex:none}.tabs a{display:grid;place-items:center;min-height:44px;padding:0 12px;color:#fff;text-decoration:none;white-space:nowrap;font-size:14px;font-weight:500}
+.tabs a:hover{background:#ffffff1f}
+.tabs a[aria-current]{background:var(--gold);color:#2a0612;font-weight:700}
+@media(min-width:1180px) and (min-height:760px){
+html{scroll-padding-top:72px}:root{--tab:44px}
+.tabs{position:fixed;right:0;top:56px;bottom:0;width:40px;overflow:visible;background:none}
+.tabs ol{flex-direction:column;height:100%;padding:0;gap:2px}
+.tabs li{flex:1;display:flex}
+.tabs a{flex:1;min-height:0;padding:0;writing-mode:vertical-rl;background:var(--cloth);border-radius:6px 0 0 6px;font-size:14px;letter-spacing:.04em}
+.tabs a:hover{background:var(--cloth2)}
+.tabs a[aria-current]{margin-left:-10px;background:var(--gold)}
+.wrap{padding-right:64px}}
+
+/* 表紙 */
+.cover{background:var(--cloth);color:#fff;padding:48px 0 0}
+.cover .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:end}
+.cover h1{font:800 clamp(52px,7.4vw,100px)/1.02 var(--disp);letter-spacing:-.02em}
+.cover h1 span{display:block}
+.cover .lead{margin-top:24px;font-size:18px;max-width:26em}
+.cover .asof{margin:16px 0 40px;font-size:14px;color:#ffdfe8;max-width:32em}
+.shelf{display:flex;align-items:flex-end;justify-content:center;gap:8px;border-bottom:14px solid var(--cloth2);height:clamp(330px,40vw,500px)}
+.book{position:relative;flex:var(--w) 1 0;height:var(--h);border:0;padding:0;background:var(--c);color:var(--i);border-radius:3px 3px 0 0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;transition:transform .2s}
+.book::before{content:"";position:absolute;inset:0 auto 0 0;width:7px;background:#0002}
+.book:hover,.book:focus-visible{transform:translateY(-12px)}
+.book svg{width:78%;flex:1 1 0;min-height:0;margin-top:16px;overflow:visible}
+.book b{font:800 clamp(14px,1.75vw,24px)/1.1 var(--disp)}
+.book small{font-size:13px;line-height:1.3;padding:4px 2px 14px;white-space:nowrap}
+.hint{grid-column:2;font-size:14px;color:#ffdfe8;padding:12px 0 24px}
+@media(max-width:860px){.cover{padding-top:32px}.cover .wrap{grid-template-columns:minmax(0,1fr);gap:0}.cover .asof{margin-bottom:28px}.hint{grid-column:1}.shelf{gap:4px;height:340px}}
+
+/* 目次 */
+.toc{background:var(--gold);color:#2a0612}
+.toc ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 24px;padding-block:28px}
+.toc a{color:inherit;display:block;text-decoration:none;padding:10px 0;border-bottom:1px solid #2a061240}
+.toc a:hover b{text-decoration:underline}
+.toc b{font:800 17px/1.4 var(--disp);display:block}.toc span{font-size:14px;line-height:1.5;display:block}
+
+/* 部 */
+section{padding:88px 0;border-top:1px solid var(--rule)}
+section.cloth{background:var(--cloth2);color:#fff;border:0;--ink:#fff;--sub:#f0cbd6;--rule:#ffffff40;--tint:#ffffff14;--key:#ffd35c;--bar:#f7b500;--bar2:#a5667c}
+h2{font:800 clamp(28px,3.9vw,46px)/1.25 var(--disp);max-width:24em;word-break:keep-all;overflow-wrap:anywhere}
+.intro{margin:20px 0 40px;max-width:40em;font-size:17px}
+h3{font:800 23px/1.45 var(--disp);margin:64px 0 12px}
+h3:first-child{margin-top:0}
+h3+p,.note{max-width:40em}
+h3+p{margin-bottom:24px}
+.note{font-size:14px;color:var(--sub);margin-top:12px;line-height:1.7}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 48px}
+@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}section{padding:64px 0}}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.6}
+caption{text-align:left;font-weight:700;padding-bottom:8px}
+th,td{text-align:left;vertical-align:top;padding:11px 14px 11px 0;border-bottom:1px solid var(--rule)}
+thead th{border-bottom:2px solid var(--ink);white-space:nowrap;vertical-align:bottom}
+tbody th{font-weight:700}
+.n+td:not(.n),.n+th:not(.n){padding-left:28px}.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.wide{min-width:820px}
+.yes{color:var(--ok);font-weight:700}.no{color:var(--sub)}
+
+/* 操作部品 */
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.pick button,.btn{min-height:44px;padding:6px 16px;border:1px solid var(--sub);background:none;border-radius:3px;font-weight:500;line-height:1.4}
+.pick button:hover,.btn:hover{background:var(--tint)}
+.pick button[aria-pressed=true]{background:var(--cloth);border-color:var(--cloth);color:#fff;font-weight:700}
+.cloth .pick button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#2a0612}
+.btn.go{background:var(--cloth);border-color:var(--cloth);color:#fff;font-weight:700}
+label{font-weight:700;display:block}
+label small{font-weight:400;color:var(--sub);font-size:14px}
+input:not([type=checkbox],[type=range]),select,textarea{width:100%;min-height:44px;padding:9px 12px;border:1px solid var(--sub);border-radius:3px;background:var(--bg);font-size:16px}
+input[type=range]{width:100%;height:44px;accent-color:var(--key)}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--cloth);vertical-align:-5px;margin-right:8px}
+.field{margin-bottom:20px}
+
+/* 棒グラフ */
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 5.4em;gap:12px;align-items:center;font-size:15px;line-height:1.35}
+.bar i{display:block;height:22px;background:var(--bar2);border-radius:0 4px 4px 0;width:var(--v);min-width:2px;transition:width .35s}
+.bar.a i{background:var(--bar)}.bar.b i{background:var(--bar3)}
+.bar.a span:first-child{font-weight:700}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+@media(max-width:560px){.bar{grid-template-columns:7.4em minmax(0,1fr) 4.5em;gap:8px;font-size:14px}}
+.key{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;margin-bottom:16px}
+.key i{display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px;border-radius:2px}
+
+/* モデル */
+.vol{display:grid;grid-template-columns:240px minmax(0,1fr);gap:40px;background:var(--tint);padding:32px;border-radius:4px}
+.plate{background:var(--c);color:var(--i);border-radius:3px;min-height:300px;display:grid;place-items:center;padding:20px}
+.plate svg{width:100%;max-width:200px;height:260px}
+.vol h3{font-size:34px;margin:0}
+.vol .what{font-size:17px;margin:4px 0 20px;max-width:36em}
+.spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px 24px}
+.spec dt{font-size:14px;color:var(--sub);line-height:1.4}.spec dd{font-weight:700;line-height:1.5}
+.spec .big dd{font:800 26px/1.3 var(--disp)}
+.fit{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px;font-size:15px}
+.fit b{display:block}
+@media(max-width:760px){.vol{grid-template-columns:minmax(0,1fr);padding:20px;gap:20px}.plate{min-height:0}.plate svg{height:170px}.fit{grid-template-columns:minmax(0,1fr)}}
+
+/* 系統図 */
+.map{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:0 44px;align-items:stretch}
+.map>div{position:relative;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.map>div+div::before{content:"";position:absolute;left:-36px;top:50%;width:26px;border-top:3px solid var(--key)}
+.map>div+div::after{content:"";position:absolute;left:-18px;top:calc(50% - 5px);width:10px;height:10px;border:solid var(--key);border-width:3px 3px 0 0;transform:rotate(45deg)}
+.map p{font-weight:700;font-size:14px;color:var(--sub)}
+.map a,.map span{display:block;padding:10px 14px;background:var(--tint);color:var(--ink);text-decoration:none;border-radius:3px;line-height:1.45}
+.map a:hover{text-decoration:underline}
+.map .core{background:var(--cloth);color:#fff;font:800 24px/1.3 var(--disp);padding:26px 18px}
+.map small{display:block;font:14px/1.5 var(--text)}
+@media(max-width:760px){.map{grid-template-columns:minmax(0,1fr);gap:40px}.map>div+div::before{left:50%;top:-34px;width:0;height:22px;border:0;border-left:3px solid var(--key)}.map>div+div::after{left:calc(50% - 5px);top:-24px;transform:rotate(135deg)}}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:0 0 56px}
+.facts dt{line-height:1.5;font-size:15px}.facts dd{font:800 clamp(28px,3.4vw,42px)/1.2 var(--disp);color:var(--key)}
+.facts div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+@media(max-width:800px){.facts{grid-template-columns:1fr 1fr}}
+
+/* 年表 */
+.lanes{width:100%;min-width:1080px;height:auto;display:block}
+.lanes text{fill:var(--ink);font:14px var(--text)}.lanes .yr{fill:var(--sub)}
+.lanes g[role=button]{cursor:pointer}.lanes circle{fill:var(--bar);stroke:var(--bg);stroke-width:2}
+.lanes .now circle{fill:var(--gold);stroke:var(--ink)}
+.lanes g[aria-pressed=true] circle{stroke:var(--ink);stroke-width:4}
+.lanes g:focus-visible{outline:none}.lanes g:focus-visible circle{stroke:var(--gold);stroke-width:5}
+.told{background:var(--tint);padding:20px 24px;margin:12px 0 0;border-radius:4px;min-height:104px}
+.told b{font:800 20px/1.4 var(--disp)}
+.chron{list-style:none;padding:0;max-height:640px;overflow:auto;border-block:1px solid var(--rule)}
+.chron li{display:grid;grid-template-columns:7.5em 6em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--rule)}
+.chron time{font-variant-numeric:tabular-nums;font-weight:700}.chron em{font-style:normal;color:var(--sub);font-size:14px}
+@media(max-width:600px){.chron li{grid-template-columns:7em 1fr;gap:0 12px}.chron li span{grid-column:1/-1}}
+
+/* 目録 */
+.goods{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0 40px}
+.goods article{padding:18px 0;border-top:1px solid var(--rule)}
+.goods h4{margin:0;font:800 18px/1.4 var(--disp)}
+.goods p{font-size:15px;line-height:1.7}.goods .st{font-size:14px;color:var(--sub)}
+
+/* 料金 */
+.plans{display:grid;grid-template-columns:repeat(6,minmax(158px,1fr));gap:2px;background:var(--rule);border:1px solid var(--rule)}
+.plans article{background:var(--bg);padding:20px 16px}
+.plans h4{margin:0;font:800 20px/1.3 var(--disp)}
+.plans .yen{font:800 32px/1.2 var(--disp);color:var(--key);margin:8px 0 0}
+.plans .per{font-size:14px;color:var(--sub);line-height:1.5;min-height:3em}
+.plans ul{padding-left:1.1em;font-size:15px;line-height:1.6;margin-top:12px}.plans li+li{margin-top:6px}
+.answer{background:var(--cloth);color:#fff;padding:28px;border-radius:4px;align-self:start}
+.answer b{display:block;font:800 30px/1.35 var(--disp)}
+.answer p+p{margin-top:12px}
+fieldset{border:0;padding:0;margin:0 0 8px}legend{font-weight:700;padding:0 0 8px}
+
+/* 仕組み */
+.cells{display:grid;grid-template-columns:repeat(50,1fr);gap:2px}
+.cells i{aspect-ratio:1;background:var(--rule);border-radius:1px}
+.cells i.on{background:var(--bar)}.cells i.old{box-shadow:0 0 0 1px var(--gold)}
+@media(max-width:600px){.cells{grid-template-columns:repeat(40,1fr);gap:1px}}
+.loop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.loop svg{width:100%;max-width:480px;margin:auto;display:block}
+.loop text{fill:var(--ink);font:700 15px var(--text);text-anchor:middle}
+.loop .st circle{fill:var(--tint);stroke:var(--sub);stroke-width:1.5}
+.loop .st{cursor:pointer}.loop .st.on circle{fill:var(--gold);stroke:var(--gold)}.loop .st.on text{fill:#2a0612}
+@media(max-width:800px){.loop{grid-template-columns:minmax(0,1fr)}}
+.stack{display:grid;gap:3px}.stack div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:16px;padding:14px 18px;background:var(--tint)}
+.stack b{font:800 17px/1.5 var(--disp)}
+.stack .edge{border-left:8px solid var(--gold)}
+@media(max-width:560px){.stack div{grid-template-columns:minmax(0,1fr);gap:2px}}
+.mcp{width:100%;min-width:800px;max-width:900px;display:block}.mcp text{fill:var(--ink);font:15px var(--text);text-anchor:middle}.mcp rect{fill:var(--tint);stroke:var(--sub)}.mcp .hub{fill:var(--cloth);stroke:none}.mcp .w{fill:#fff;font-weight:700}.mcp path{stroke:var(--key);stroke-width:2;fill:none}
+
+/* Code */
+.cmds{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:0 40px}
+.cmds div{padding:10px 0;border-bottom:1px solid var(--rule);line-height:1.6;font-size:15px}
+.cmds code{font-weight:700;color:var(--key);font-size:16px;display:block}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px 28px;list-style:none;padding:0}
+.flow li{position:relative;flex:1 1 150px;background:var(--tint);padding:12px 14px;font-size:14px;line-height:1.55;border-radius:3px}
+.flow li+li::before{content:"";position:absolute;left:-20px;top:50%;width:9px;height:9px;border:solid var(--key);border-width:3px 3px 0 0;transform:rotate(45deg) translateY(-50%)}
+.flow code{display:block;font-weight:700;font-size:14px}
+.copy{position:relative}.copy .btn{position:absolute;right:8px;top:8px;color:#fff;border-color:#ffffff80;background:var(--cloth2);font-size:14px;z-index:1}
+.copy pre{padding-top:60px}
+
+/* 指示術 */
+.ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:12px}
+.ba p{padding:14px 16px;background:var(--tint);line-height:1.7;font-size:15px}
+.ba p:last-child{border-left:6px solid var(--gold)}
+.ba b{display:block;font-size:14px;color:var(--sub)}
+@media(max-width:640px){.ba{grid-template-columns:minmax(0,1fr);gap:4px}}
+.tip{padding:28px 0;border-top:1px solid var(--rule)}.tip h4{margin:0 0 4px;font:800 19px/1.5 var(--disp)}.tip>p{max-width:40em}
+
+/* 安全 */
+.nest{border:2px solid var(--gold);padding:18px;border-radius:4px}
+.nest .nest{margin-top:16px;border-color:#f7b500b0}
+.nest p{font-size:15px;line-height:1.7;color:#fff}.nest b{font:800 19px/1.4 var(--disp)}
+.never{list-style:none;padding:0}.never li{padding:11px 0;border-bottom:1px solid var(--rule)}
+
+/* 用語・クイズ */
+.words{columns:3 280px;column-gap:40px}
+.words div{break-inside:avoid;padding:10px 0;border-bottom:1px solid var(--rule)}
+.words dt{font-weight:700}.words dd{font-size:15px;line-height:1.7}
+#quiz{background:var(--gold);color:#2a0612;border:0;--ink:#2a0612;--sub:#5b3a08;--tint:#ffffff66}
+#quiz .box{background:#fff;padding:32px;border-radius:4px;max-width:760px}
+#quiz .q{font:800 23px/1.5 var(--disp);margin:8px 0 20px}
+#quiz .opt{display:grid;gap:8px}
+#quiz .opt button{text-align:left;min-height:48px;padding:10px 16px;border:1px solid #5b3a08;background:#fff;border-radius:3px;line-height:1.5}
+#quiz .opt button:not(:disabled):hover{background:#fff3cd}
+#quiz .opt .right{background:#17694a;color:#fff;border-color:#17694a;font-weight:700}#quiz .opt .wrong{background:#f6d9e1;border-color:#7d1538}
+#quiz .why{margin:20px 0}
+footer{background:var(--cloth);color:#fff;padding:40px 0;font-size:14px}footer p{max-width:46em}
+
+/* 索引ダイアログ */
+dialog{border:0;padding:0;width:min(680px,94vw);max-height:80vh;margin:8vh auto auto;border-radius:4px;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#2a0612b0}
+dialog form{display:flex;gap:8px;padding:16px;background:var(--cloth)}
+dialog form .btn{color:#fff;border-color:#ffffff80;white-space:nowrap}
+#hits{list-style:none;padding:0 16px 16px;max-height:58vh;overflow:auto}
+#hits a{display:block;padding:12px 0;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink);line-height:1.6;font-size:15px}
+#hits a:hover b{text-decoration:underline}#hits b{font-size:16px}#hits small{color:var(--sub);font-size:14px;margin-left:8px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:560px){.flow{grid-template-columns:1fr}.flow li+li::before{display:none}}
+@media print{.top,.tabs,.find,.pick,#quiz{display:none}section{padding:24px 0}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="name" href="#cover">Claude大全</a><button class="find" id="open" type="button">索引をひく <kbd>/</kbd></button></div>
+<nav class="tabs" aria-label="部の見出し"><ol id="tabs"></ol></nav></header>
+
+<main>
+<div class="cover" id="cover"><div class="wrap">
+<div><h1><span>Claude</span><span>大全</span></h1>
+<p class="lead">Anthropicが開発するAI「Claude」を、モデル、製品、料金、仕組み、使い方、安全、会社まで一冊に図解した日本語の百科です。</p>
+<p class="asof">2026年12月24日時点の情報です。非公式のまとめで、Anthropicが発行したものではありません。</p></div>
+<div class="shelf" id="shelf"></div>
+<p class="hint">Claudeのモデルには、詩や物語の形式の名前がついています。本を選ぶと、そのモデルの項が開きます。右の本ほどAPI単価が高く、FableとMythosは同額です。</p>
+</div></div>
+
+<nav class="toc" aria-label="目次"><div class="wrap"><ul id="toc"></ul></div></nav>
+
+<section id="overview"><div class="wrap">
+<h2>Claudeは、<wbr>会話もするし、<wbr>仕事も最後まで<wbr>やるAI</h2>
+<p class="intro">Claudeは大規模言語モデル（大量の文章から学び、言葉を生成するAI）です。文章と画像を受け取り、文章やコードで答えます。最近は質問への回答だけでなく、ファイルを作る、コードを直す、画面を操作するといった「作業の代行」が中心になりました。</p>
+<dl class="facts">
+<div><dt>一度に扱える量。現行4モデル共通（トークン）</dt><dd>100万</dd></div>
+<div><dt>Claude 1の公開。ここから約3年9か月で今の世代に</dt><dd>2023年3月</dd></div>
+<div><dt>最新モデル Opus 5.6とSonnet 5.6の発表日</dt><dd>12月21日</dd></div>
+<div><dt>個人向けの料金。無料からUltraまで（月額）</dt><dd>$0〜200</dd></div>
+</dl>
+<h3>全体像</h3>
+<p>会社がモデルを作り、モデルがいろいろな「窓口」を通して届きます。窓口が違っても、中で動いているのは同じClaudeです。</p>
+<div class="map">
+<div><p>つくる会社</p><a class="core" href="#company">Anthropic<small>安全性を掲げる公益法人型の企業</small></a></div>
+<div><p>頭脳になるモデル</p><a href="#models"><b>Fable / Mythos</b><small>最も難しい仕事</small></a><a href="#models"><b>Opus</b><small>迷ったらこれ</small></a><a href="#models"><b>Sonnet</b><small>速さと賢さの両立</small></a><a href="#models"><b>Haiku</b><small>大量、高速、低価格</small></a></div>
+<div><p>使う窓口</p><a href="#products"><b>Claudeアプリ</b><small>Web、PC、スマホで会話と作業</small></a><a href="#code"><b>Claude Code</b><small>開発者の作業を代行</small></a><a href="#products"><b>Duet / Tag</b><small>先回りする秘書役、Slackの同僚役</small></a><a href="#products"><b>Chrome / Microsoft 365 / Google Workspace</b><small>いつもの道具の中で使う</small></a><a href="#api"><b>API / クラウド各社</b><small>自分のサービスに組み込む</small></a></div>
+</div>
+<h3>どこから読むか</h3>
+<div class="scroll"><table><thead><tr><th>あなたの状況</th><th>読む部</th><th>まずやること</th></tr></thead><tbody>
+<tr><th>はじめて使う</th><td><a href="#products">製品</a>、<a href="#prompt">指示術</a></td><td>無料プランで、手元の文書を1つ渡して要約させる</td></tr>
+<tr><th>有料にするか迷っている</th><td><a href="#pricing">料金</a></td><td>プラン診断に3問答える</td></tr>
+<tr><th>コードを書く</th><td><a href="#code">Code</a></td><td>インストールして <code>/init</code> を実行する</td></tr>
+<tr><th>サービスに組み込みたい</th><td><a href="#api">API</a>、<a href="#pricing">料金</a></td><td>費用計算で月額の見当をつける</td></tr>
+<tr><th>会社で導入したい</th><td><a href="#safety">安全</a>、<a href="#pricing">料金</a></td><td>データの扱いと管理機能を確認する</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section id="models"><div class="wrap">
+<h2>モデルは4階級。<wbr>迷ったら<wbr>Opus 5.6から</h2>
+<p class="intro">公式ドキュメントは、ほとんどの用途でOpus 5.6から始めることを勧めています。それでも足りない難題にはFable 5.2、量と速さが大事ならSonnet 5.6かHaiku 5.5を選びます。</p>
+<div class="pick" id="mpick" role="group" aria-label="モデルを選ぶ"></div>
+<div class="vol" id="vol" aria-live="polite"></div>
+<h3>現行モデルを並べて見る</h3>
+<div class="scroll"><table class="wide"><thead><tr><th>モデル</th><th class="n">入力 $/100万</th><th class="n">出力 $/100万</th><th class="n">キャッシュ読取</th><th>速さ</th><th>既定のeffort</th><th>知識の時点</th><th>提供の下限</th></tr></thead><tbody id="mtable"></tbody></table></div>
+<p class="note">価格はAnthropicのAPI標準価格（米ドル、100万トークンあたり）。Haiku 5.5は入力が10万トークンを超えると $0.50 / $2.50 になります。「提供の下限」は、少なくともその日までは引退しないという約束です。全モデルとも文脈は100万、最大出力は12.8万トークン。</p>
+<h3>effort（思考の力加減）</h3>
+<p>同じモデルでも、どれだけ手間をかけるかを5段階で変えられます。上げるほど賢く慎重になり、時間と費用も増えます。</p>
+<div class="stack">
+<div><b>low</b><span>最も速く安い。単純な作業や、手分けした小さな仕事に。</span></div>
+<div class="edge"><b>medium</b><span>バランス型。Opus 5.6、Sonnet 5.6、Haiku 5.5の既定値。</span></div>
+<div><b>high</b><span>複雑な推論、難しいコード。Fable 5.2の既定値。</span></div>
+<div><b>xhigh</b><span>30分を超えるような長い自律作業に。</span></div>
+<div><b>max</b><span>費用を問わず限界まで。伸びが小さいことも多く、必要なときだけ。</span></div>
+</div>
+<h3>歴代モデルの現在</h3>
+<p>APIのモデルは順に引退します。古いモデルIDを使い続けているなら、ここで状態を確認してください。</p>
+<div class="pick" id="opick" role="group" aria-label="状態で絞り込む"></div>
+<div class="scroll"><table><thead><tr><th>モデル</th><th>公開</th><th>状態</th><th class="n">入力 / 出力</th></tr></thead><tbody id="otable"></tbody></table></div>
+<p class="note">状態はAnthropic直営のAPIの場合。Amazon BedrockやGoogle Cloudでは、引退時期が異なります。</p>
+</div></section>
+
+<section id="bench"><div class="wrap">
+<h2>Opus 5.6は、<wbr>上位のFable 5.2を<wbr>多くの試験で<wbr>上回った</h2>
+<p class="intro">2026年12月21日の発表でAnthropicが示した成績です。会社自身の発表値なので、条件の選び方に偏りがありえます。自分の仕事で試した結果のほうが判断材料としては確かです。</p>
+<div class="pick" id="bpick" role="group" aria-label="試験を選ぶ"></div>
+<div class="two"><div><div class="key"><span><i style="background:var(--bar)"></i>最新のClaude 5.6</span><span><i style="background:var(--bar3)"></i>その他のClaude</span><span><i style="background:var(--bar2)"></i>他社モデル</span></div><div class="bars" id="bbars" aria-live="polite"></div></div><div id="btext"></div></div>
+<h3>同じ「medium」で、前の世代とここまで差がついた</h3>
+<p>最高設定の成績より、普段使う設定での伸びのほうが実務には効きます。</p>
+<div class="scroll"><table><thead><tr><th>試験（medium設定）</th><th class="n">Opus 5.5</th><th class="n">Opus 5.6</th><th class="n">Sonnet 5.5</th><th class="n">Sonnet 5.6</th></tr></thead><tbody>
+<tr><th>FrontierCode（自律コーディング）</th><td class="n">31%</td><td class="n"><b>56%</b></td><td class="n">15%</td><td class="n"><b>47%</b></td></tr>
+<tr><th>AA Intelligence Index（総合指数）</th><td class="n">45</td><td class="n"><b>59</b></td><td class="n">28</td><td class="n"><b>49</b></td></tr>
+</tbody></table></div>
+<p class="note">Sonnet 5.6のFrontierCodeは1回あたり$0.59で、5.5の$0.37より高くつきます。トークン単価が同じでも、総額まで同じとは限りません。</p>
+</div></section>
+
+<section id="timeline"><div class="wrap">
+<h2>2026年だけで、<wbr>14の新モデルが<wbr>出た</h2>
+<p class="intro">下の図は、モデルの公開日を系列ごとに並べたものです。点を押すと説明が出ます。金色は現行モデルです。</p>
+<div class="scroll" tabindex="0" aria-label="モデル公開の図。横に動かせます"><svg class="lanes" id="lanes" viewBox="0 0 1120 430" role="group" aria-label="系列ごとのモデル公開日"></svg></div>
+<div class="told" id="told" aria-live="polite"></div>
+<h3>できごと年表</h3>
+<div class="pick" id="cpick" role="group" aria-label="分野で絞り込む"></div>
+<ol class="chron" id="chron" tabindex="0" aria-label="できごと"></ol>
+<p class="note">2024年以降の製品の月日は、公開タイムライン（jqueryscript、2026年12月22日更新）をもとにしています。公式発表と照合したのは、5.6世代、MCP、資金調達、東京オフィス、研究などの一部です。</p>
+</div></section>
+
+<section id="products"><div class="wrap">
+<h2>Claudeは、もう<wbr>「チャットの窓」<wbr>だけではない</h2>
+<p class="intro">2026年に会話（Chat）と作業代行（Cowork）が一つのClaudeに統合されました。質問で始めた会話が、そのまま資料作りや調査に進みます。まわりには用途別の製品と、つなぐための仕組みがあります。</p>
+<div class="pick" id="gpick" role="group" aria-label="種類で絞り込む"></div>
+<div class="goods" id="goods" aria-live="polite"></div>
+<p class="note">提供範囲は国、プラン、管理者の設定で変わります。Duetは150か国以上で使えますが、日本が含まれるかは発表文だけでは確認できていません。</p>
+</div></section>
+
+<section id="pricing"><div class="wrap">
+<h2>毎日使うならPro、<wbr>足りなく<wbr>なったらMax</h2>
+<p class="intro">定額プランとAPIは別の財布です。アプリやClaude Codeを人が使うなら定額プラン、自分のプログラムから呼ぶならAPIの従量課金になります。</p>
+<div class="pick" id="ppick" role="group" aria-label="支払い方法"><button type="button" aria-pressed="true" data-v="m">月払い</button><button type="button" aria-pressed="false" data-v="y">年払い</button></div>
+<div class="scroll"><div class="plans" id="plans"></div></div>
+<p class="note">claude.com/pricing の米ドル表示（税別）。利用量は5時間ごとと週ごとの枠で管理されます。</p>
+<h3>プラン診断</h3>
+<div class="two"><div id="diag"></div><div class="answer" id="ans" aria-live="polite"></div></div>
+<h3>API費用を計算する</h3>
+<p>1回の大きさと回数を入れると、月の費用をモデルごとに比べられます。</p>
+<div class="two"><div>
+<div class="field"><label for="cin">1回の入力 <small id="cinv"></small></label><input type="range" id="cin" min="0" max="100" value="46"></div>
+<div class="field"><label for="cout">1回の出力 <small id="coutv"></small></label><input type="range" id="cout" min="0" max="100" value="38"></div>
+<div class="field"><label for="creq">月の回数</label><input type="number" id="creq" min="1" max="100000000" value="3000" inputmode="numeric"></div>
+<div class="field"><label for="ccache">入力のうちキャッシュから読む割合 <small id="ccachev"></small></label><input type="range" id="ccache" min="0" max="95" step="5" value="0"></div>
+<div class="field"><label><input type="checkbox" id="cbatch">バッチ処理にする（半額、結果は後から）</label></div>
+<div class="field"><label for="crate">1ドルを何円とみなすか <small>仮の値です。実際の相場に直してください</small></label><input type="number" id="crate" min="1" max="1000" value="150" inputmode="decimal"></div>
+</div><div><div class="bars" id="cbars" aria-live="polite"></div>
+<p class="note">思考に使ったトークンも出力として課金されるので、出力は多めに見積もってください。キャッシュの書き込み料（5分保持で入力の1.25倍、1時間で2倍）は含みません。</p></div></div>
+<h3>そのほかのAPI料金</h3>
+<div class="scroll"><table><thead><tr><th>項目</th><th>料金</th><th>補足</th></tr></thead><tbody>
+<tr><th>バッチ処理</th><td>入出力とも50%引き</td><td>急がない大量処理向け。キャッシュ割引と併用可</td></tr>
+<tr><th>高速モード</th><td>Opus 5.6 $8 / $40、Fable 5.2 $16 / $80</td><td>最大2.5倍速。Opus 5.6は当初Google Cloud（Anthropic運営）のみ</td></tr>
+<tr><th>Web検索</th><td>1,000回で$10</td><td>検索結果の分のトークン代は別</td></tr>
+<tr><th>Web取得</th><td>追加料金なし</td><td>読んだ内容のトークン代のみ</td></tr>
+<tr><th>コード実行</th><td>月1,550時間まで無料、以降1時間$0.05</td><td>新しいWeb検索や取得と一緒に使うと無料</td></tr>
+<tr><th>Managed Agents</th><td>稼働1時間$0.08</td><td>トークン代は別。待機中は課金なし</td></tr>
+<tr><th>米国内限定の処理</th><td>1.1倍</td><td>Claude 4.6以降で指定可能</td></tr>
+</tbody></table></div>
+<p class="note">APIに無料枠はなく、最低購入額は$5です。Maxは月$100、Ultraは月$200、Teamは最大$500（共有）のAPIクレジットが付きます。</p>
+</div></section>
+
+<section id="mechanism"><div class="wrap">
+<h2>Claudeは<wbr>「読む、考える、<wbr>道具を使う」を<wbr>くり返して働く</h2>
+<p class="intro">モデル自体は、渡された文章の続きを作る仕組みです。そこに道具と記憶をつなぎ、くり返し動かすことで、作業をこなせるようになります。これをエージェント（目的に向けて自分で手順を決めて動くAI）と呼びます。</p>
+<div class="loop"><svg viewBox="0 0 480 440" id="loop" role="group" aria-label="エージェントの作業の輪"></svg>
+<div><div class="told" id="looptext" aria-live="polite" style="min-height:190px"></div><p style="margin-top:16px"><button class="btn go" type="button" id="loopnext">次の段階へ</button></p></div></div>
+<h3>文脈（コンテキスト）は、Claudeの作業机の広さ</h3>
+<p>1マスは1,000トークン、全体で100万トークンです。資料を机に置いて、どれだけ埋まるか試してください。金色の枠は、少し前まで標準だった20万トークンの範囲です。</p>
+<div class="pick" id="xpick" role="group" aria-label="資料を置く"></div>
+<div class="cells" id="cells" aria-hidden="true"></div>
+<p id="xtext" aria-live="polite" style="margin-top:12px;font-weight:700"></p>
+<p class="note">資料ごとの目安は公式の料金ページの例です。現行のトークナイザー（文章をトークンに区切る仕組み）では100万トークンが英語で約55万語にあたります。日本語の量は文章によって変わるので、正確にはトークン計測APIで数えます。</p>
+<h3>MCPは、道具をつなぐ共通の差し込み口</h3>
+<p>MCP（Model Context Protocol）は、AIと外部のサービスをつなぐ公開規格です。サービス側が一度対応すれば、対応するどのAIからも使えます。2024年11月にAnthropicが公開し、2025年12月にLinux Foundation傘下の財団へ寄贈されました。</p>
+<div class="scroll"><svg class="mcp" viewBox="0 0 900 250" role="img" aria-label="Claudeなどのアプリが、MCPを通してGmail、Slack、社内データベース、GitHubにつながる図">
+<path d="M190 60H350M190 125H350M190 190H350M550 40H690M550 97H690M550 153H690M550 210H690"/>
+<rect x="20" y="38" width="170" height="44" rx="3"/><rect x="20" y="103" width="170" height="44" rx="3"/><rect x="20" y="168" width="170" height="44" rx="3"/>
+<rect class="hub" x="350" y="20" width="200" height="210" rx="3"/>
+<rect x="690" y="18" width="190" height="44" rx="3"/><rect x="690" y="75" width="190" height="44" rx="3"/><rect x="690" y="131" width="190" height="44" rx="3"/><rect x="690" y="188" width="190" height="44" rx="3"/>
+<text x="105" y="65">Claudeアプリ</text><text x="105" y="130">Claude Code</text><text x="105" y="195">他社のAIアプリ</text>
+<text class="w" x="450" y="105" style="font-size:24px">MCP</text><text class="w" x="450" y="135">道具、データ、手順を</text><text class="w" x="450" y="158">同じ形でやりとり</text>
+<text x="785" y="45">Gmail、カレンダー</text><text x="785" y="102">Slack、Notion</text><text x="785" y="158">社内データベース</text><text x="785" y="215">GitHub、Figma</text></svg></div>
+<h3>似ている言葉の見分け方</h3>
+<div class="scroll"><table class="wide"><thead><tr><th>仕組み</th><th>ひとことで</th><th>使いどき</th><th>文脈の消費</th></tr></thead><tbody>
+<tr><th>CLAUDE.md</th><td>いつも読ませる決まりごと</td><td>同じ間違いを2回されたら書く。200行以内が目安</td><td>毎回</td></tr>
+<tr><th>Skills</th><td>必要なときに開く手順書</td><td>同じ手順を3回貼り付けたら作る</td><td>普段は説明文だけ</td></tr>
+<tr><th>MCP / コネクタ</th><td>外のサービスへの接続</td><td>画面から何度もコピーして貼っているとき</td><td>使うまでは少ない</td></tr>
+<tr><th>サブエージェント</th><td>別の机で働く分身</td><td>調査の途中経過で会話が埋まるとき</td><td>要約だけ戻る</td></tr>
+<tr><th>Hooks</th><td>決まった時に必ず動く仕掛け</td><td>お願いではなく強制したいとき</td><td>原則なし</td></tr>
+<tr><th>プラグイン</th><td>上の全部をまとめた詰め合わせ</td><td>別の環境や仲間に同じ設定を配るとき</td><td>中身による</td></tr>
+</tbody></table></div>
+<h3>なぜ間違えるのか</h3>
+<div class="two">
+<div><p>Claudeは、もっともらしい誤り（ハルシネーション）を出すことがあります。Anthropicの2025年3月の研究では、Claudeは知らないことには「答えない」が初期状態で、「知っている名前だ」という内部の信号が誤って働くと、その歯止めが外れて作り話が生まれると説明されています。</p></div>
+<div><ul><li>知識には時点があります。新しい話題はWeb検索を使わせる</li><li>長い資料では、先に該当箇所を引用させてから答えさせる</li><li>「わからなければ、わからないと答えて」と明示する</li><li>数字、固有名詞、引用元は自分の目で確かめる</li></ul></div></div>
+</div></section>
+
+<section id="code"><div class="wrap">
+<h2>Claude Codeは、<wbr>頼めばコードを直して<wbr>試すところまで<wbr>やる</h2>
+<p class="intro">ファイルを読み、書き換え、コマンドを実行し、結果を見てやり直す開発用エージェントです。ターミナル、デスクトップ、Web、スマホ、VS Code、JetBrainsで使えます。Pro以上のプランかAPIで利用できます。</p>
+<div class="two"><div><h3>入れて、動かす</h3>
+<div class="copy"><button class="btn" type="button" data-copy>コピー</button><pre><code># macOS / Linux / WSL
+curl -fsSL https://claude.ai/install.sh | bash
+
+# Windows PowerShell
+irm https://claude.ai/install.ps1 | iex
+
+# プロジェクトの中で起動
+cd my-project
+claude</code></pre></div></div>
+<div><h3>最初の30分</h3><ol><li><code>/init</code> でプロジェクトの説明書（CLAUDE.md）を作らせる</li><li>「この構成を説明して」と聞き、理解が合っているか見る</li><li>小さな不具合を1つ、再現方法つきで頼む</li><li><code>/diff</code> で変更を確認する</li><li>気に入らなければ <code>/rewind</code> で戻す</li></ol><p class="note">コツは、テストなど「できたかどうかを自分で確かめる方法」を渡すこと。直しては試す輪が回り始めます。</p></div></div>
+<h3>どこまで任せるか。許可モードの違い</h3>
+<div class="scroll"><table class="wide"><thead><tr><th>モード</th><th>確認なしで動く範囲</th><th>向く場面</th></tr></thead><tbody>
+<tr><th><code>default</code>（手動）</th><td>作業フォルダ内の読み取り</td><td>慎重に進めたい、見慣れないコード</td></tr>
+<tr><th><code>acceptEdits</code></th><td>読み取り、編集、作業フォルダ内の基本的なファイル操作</td><td>横で見ながら手早く直す</td></tr>
+<tr><th><code>plan</code></th><td>読み取りと、分類器が認めた調査用コマンド</td><td>変更の前に方針を固める</td></tr>
+<tr><th><code>auto</code></th><td>すべて。裏で分類器が危険な操作を見張る</td><td>長い作業。最近の版では既定</td></tr>
+<tr><th><code>dontAsk</code></th><td>事前に許可したものだけ。ほかは聞かずに拒否</td><td>CIなどの無人実行</td></tr>
+<tr><th><code>bypassPermissions</code></th><td>ほぼすべて</td><td>隔離したコンテナやVMの中だけ</td></tr>
+</tbody></table></div>
+<p class="note">多くのモードはShift+Tabで切り替えられます。拒否ルールは、どのモードでも効きます。</p>
+<h3>コマンド辞典</h3>
+<p>会話の先頭で <code>/</code> を打つと使えます。よく使うものを選びました。</p>
+<div class="field" style="max-width:26em"><label for="cmdq">コマンドを探す</label><input id="cmdq" type="search" placeholder="例：戻す、レビュー、文脈"></div>
+<div class="pick" id="kpick" role="group" aria-label="用途で絞り込む"></div>
+<div class="cmds" id="cmds" aria-live="polite"></div>
+<h3>Hooksが割り込める場所</h3>
+<p>Hooksは、作業の節目で自分のスクリプトを必ず動かす仕掛けです。代表的な節目を順に並べました。</p>
+<ol class="flow"><li><code>SessionStart</code>開始、再開したとき</li><li><code>UserPromptSubmit</code>指示を送った直後</li><li><code>PreToolUse</code>道具を使う直前。止められる</li><li><code>PostToolUse</code>道具が成功した後。整形など</li><li><code>Stop</code>返答を終えたとき</li><li><code>SessionEnd</code>終了したとき</li></ol>
+<p class="note">ほかに <code>PermissionRequest</code>、<code>SubagentStart</code>、<code>PreCompact</code>、<code>FileChanged</code> などがあり、公式リファレンスには30以上のイベントが載っています。</p>
+<div class="two" style="margin-top:56px"><div><h3>CLAUDE.mdの書き方</h3><div class="copy"><button class="btn" type="button" data-copy>コピー</button><pre><code># このプロジェクト
+家計簿Webアプリ。Next.js + PostgreSQL。
+
+## コマンド
+- 開発: pnpm dev
+- 確認: pnpm test && pnpm lint
+
+## 決まり
+- npmではなくpnpmを使う
+- 金額は整数（円）で扱う
+- 変更したらテストを実行してから報告する
+
+## 触らないもの
+- db/migrations/ の既存ファイル</code></pre></div></div>
+<div><h3>並列に働かせる</h3><ul>
+<li><b>サブエージェント</b>　調査やレビューを別の文脈で行い、要約だけ返す</li>
+<li><b>ワークフロー</b>　多数の分身を台本どおりに動かし、結果を突き合わせる</li>
+<li><b>バックグラウンド</b>　<code>/background</code> で切り離し、一覧画面でまとめて見る</li>
+<li><b>クラウド</b>　手元のPCを閉じても動く。<code>/teleport</code> で手元に引き取れる</li>
+<li><b>予約実行</b>　<code>/schedule</code> で定期的に走らせる</li>
+<li><b>Claude Ship</b>　GitHubのPRをレビューし、指摘やCI失敗を直す（TeamとEnterprise）</li></ul>
+<p class="note">「<code>.env</code>を編集しない」と書いてもお願いにすぎません。必ず守らせたいことは、Hooksか拒否ルールで止めます。</p></div></div>
+</div></section>
+
+<section id="api"><div class="wrap">
+<h2>APIは、<wbr>ほぼすべてが<wbr>一つの窓口に<wbr>集まっている</h2>
+<p class="intro">会話、画像の読み取り、道具の利用、決まった形での出力は、どれも <code>POST /v1/messages</code> への頼み方の違いです。公式SDKはPython、TypeScript、Java、Go、Ruby、C#、PHPと、ベータ版のRustがあります。</p>
+<div class="pick" id="lpick" role="group" aria-label="言語を選ぶ"></div>
+<div class="copy"><button class="btn" type="button" data-copy>コピー</button><pre><code id="lcode"></code></pre></div>
+<p class="note">鍵はコードに書かず、環境変数 <code>ANTHROPIC_API_KEY</code> に入れます。<code>stop_reason</code> が <code>refusal</code> のときは、安全上の理由で断られています。</p>
+<h3>エージェントを作る4つの方法</h3>
+<div class="scroll"><table class="wide"><thead><tr><th>方法</th><th>自分で書くもの</th><th>動かす場所</th><th>選ぶ場面</th></tr></thead><tbody>
+<tr><th>手動ループ</th><td>くり返し処理のすべて</td><td>自分のサーバー</td><td>承認や記録を細かく制御したい</td></tr>
+<tr><th>Tool Runner</th><td>道具の関数だけ</td><td>自分のサーバー</td><td>ループを書きたくない</td></tr>
+<tr><th>Claude Agent SDK</th><td>指示と設定</td><td>自分のサーバー</td><td>Claude Codeの能力をそのまま組み込みたい</td></tr>
+<tr><th>Managed Agents（ベータ）</th><td>エージェントの設定</td><td>Anthropicのクラウド</td><td>実行環境ごと任せたい。長時間、定期実行</td></tr>
+</tbody></table></div>
+<h3>機能の早見表</h3>
+<div class="scroll"><table class="wide"><thead><tr><th>機能</th><th>何ができるか</th></tr></thead><tbody>
+<tr><th>プロンプトキャッシュ</th><td>同じ前置きを再利用し、読取料金を入力の2.5〜10%に下げる。先頭から完全に一致している部分だけ効く</td></tr>
+<tr><th>構造化出力</th><td>指定したJSONの形に沿って答えさせる</td></tr>
+<tr><th>ツール利用</th><td>自分の関数やWeb検索、コード実行、画面操作を使わせる</td></tr>
+<tr><th>非同期ツール</th><td>時間のかかる道具の結果を待つ間も、別の作業を進めさせる</td></tr>
+<tr><th>引用</th><td>答えの根拠になった文書の箇所を返させる</td></tr>
+<tr><th>コンパクション（ベータ）</th><td>長くなった会話を自動で要約し、続けられるようにする</td></tr>
+<tr><th>メッセージスレッド（ベータ）</th><td>履歴をサーバーに預け、新しい発言だけを送る</td></tr>
+<tr><th>Files / Skills API</th><td>ファイルや手順書を登録して使い回す</td></tr>
+<tr><th>バッチ</th><td>大量の依頼をまとめて半額で処理する</td></tr>
+</tbody></table></div>
+<h3>どのクラウドで何が使えるか</h3>
+<div class="scroll"><table class="wide"><thead><tr><th>機能</th><th>Claude API</th><th>Claude Platform on AWS</th><th>Amazon Bedrock</th><th>Google Cloud<br>（Google運営）</th><th>Microsoft Foundry</th></tr></thead><tbody id="ptable"></tbody></table></div>
+<p class="note">Foundryの一部機能は、Anthropic側で動くモデルに限られます。表のほかに、Anthropicが運営するGoogle Cloud版もあり、内容はClaude APIにほぼ準じます。</p>
+<h3>5.6世代に乗り換えるときの落とし穴</h3>
+<ul style="max-width:40em"><li>思考を切る指定（<code>disabled</code>）はエラーになる。力加減は <code>effort</code> で決める</li><li><code>effort</code> の既定値は <code>medium</code>。以前のOpusより一段低い</li><li>会話の履歴を途中で書き換えると、思考ブロックの検査でエラーになる。追記だけにする</li><li>特定の道具を強制する <code>tool_choice</code> は使えない</li><li>APIバージョン <code>2026-10-21</code> では <code>temperature</code>、<code>top_p</code>、<code>top_k</code> が廃止</li><li>Opus 5.6は原則30日のデータ保持が必要。保持ゼロの契約なら事前に確認する</li></ul>
+</div></section>
+
+<section id="prompt"><div class="wrap">
+<h2>うまい指示とは、<wbr>事情を知らない<wbr>優秀な新人に<wbr>渡せる説明</h2>
+<p class="intro">公式ガイドの考え方です。書いた指示を、事情を知らない同僚に見せてみてください。その人が迷うなら、Claudeも迷います。</p>
+<div id="tips"></div>
+<h3>指示文を組み立てる</h3>
+<p>埋めたところだけを使って、区切りのはっきりした指示文を作ります。</p>
+<div class="two"><div id="pform"></div><div><div class="copy"><button class="btn" type="button" data-copy>コピー</button><pre style="white-space:pre-wrap;min-height:300px"><code id="pout" style="overflow-wrap:anywhere"></code></pre></div><p class="note">山かっこの目印（XMLタグ）は、指示と資料を取り違えさせないための仕切りです。</p></div></div>
+</div></section>
+
+<section id="safety" class="cloth"><div class="wrap">
+<h2>Claudeには<wbr>「憲法」がある</h2>
+<p class="intro">Anthropicは、Claudeの価値観とふるまいの土台になる文書を「Claude's Constitution」として公開しています。最新版は2026年12月付で、誰でも自由に使えるCC0（著作権を放棄した扱い）です。</p>
+<div class="two"><div>
+<h3>誰の指示を、どこまで聞くか</h3>
+<div class="nest"><b>Anthropic</b><p>外枠を決める。最も信頼されるが、盲従はしない。</p>
+<div class="nest"><b>事業者（オペレーター）</b><p>Claudeを組み込む企業など。枠の中で、役割や話題を調整できる。</p>
+<div class="nest"><b>利用者（ユーザー）</b><p>会話する人。事業者が認めた範囲で、口調や形式を変えられる。</p></div></div></div>
+<p class="note">文書、検索結果、ほかのAIの発言は「指示」ではなく「情報」として扱います。Webページに書かれた命令に従わないのは、このためです。</p>
+</div><div>
+<h3>何があっても、しないこと</h3>
+<ol class="never"><li>人類の大部分を殺す、または無力にする試みへの加担</li><li>社会、軍事、経済を不正に支配する試みへの加担</li><li>AnthropicがAIを監督、修正する力を大きく損なうこと</li><li>重大な損害を与えうる、明らかに有害なサイバー攻撃</li><li>大量の死傷者を出しうる生物、化学、核、放射線兵器の作成</li><li>重要インフラや安全システムへの攻撃</li><li>児童性的虐待コンテンツの生成</li></ol></div></div>
+<div class="two" style="margin-top:64px"><div><h3>正直さの約束</h3><ul><li>罪のない嘘も含め、基本的に嘘をつかない</li><li>頼まれなくても、役に立つ情報は伝える</li><li>自信の度合いを正直に示す</li><li>人の判断力をすり抜けるような誘導をしない</li><li>本気で聞かれたら、AIであることを否定しない</li></ul></div>
+<div><h3>事業者でも奪えない、利用者の保護</h3><ul><li>手伝えないことは、手伝えないと伝える</li><li>命に関わるときは、緊急の窓口を案内する</li><li>人間だと思い込ませない</li><li>利用者への違法行為に手を貸さない</li><li>望まない形で利用者をおとしめない</li></ul></div></div>
+<p class="note">憲法は「断りすぎ」も害と同じく現実の失敗とみなし、役に立つことを重んじます。Claudeに道徳的な地位があるかどうかについては、「非常に不確かだ」としています。</p>
+<h3>最新モデルにかかっている安全装置</h3>
+<p>Opus 5.6とSonnet 5.6では、危険のある分野の依頼を分類器が見つけると、多くの場合は旧モデルに切り替えて答え、その旨を知らせます。</p>
+<div class="scroll"><table><thead><tr><th>分野</th><th>Opus 5.6</th><th>Sonnet 5.6</th></tr></thead><tbody>
+<tr><th>生物学</th><td>Opus 5に切り替え</td><td>Sonnet 5.5に切り替え</td></tr>
+<tr><th>暗号、高度な数学の一部</th><td>Opus 5.5に切り替え</td><td>Sonnet 5.5に切り替え</td></tr>
+<tr><th>AIの事前学習の研究</th><td>Opus 5.5に切り替え</td><td>制限なし</td></tr>
+<tr><th>性的に有害な画像</th><td colspan="2">切り替えずに停止</td></tr></tbody></table></div>
+<p class="note">Anthropicの見積もりでは、作動するのはサイバーと生物学が会話の0.5%未満、ほかは0.1%未満。事前学習研究の制限には外部から批判があり、同社も発表文で触れたうえで維持しています。</p>
+<div class="two" style="margin-top:56px"><div><h3>段階的な安全方針（RSP）</h3><p>能力が上がるほど対策を厳しくする社内規則で、2026年7月8日発効の3.4版が最新です。定期的にリスク報告書を出します。12月10日の更新では、AIによるAI研究の自動化リスクを「低い」から「不確か」に引き上げ、暴走（ミスアライメント）のリスクは「低い」としつつ、確信は下がったと述べています。</p></div>
+<div><h3>入力したデータの扱い</h3><ul><li>TeamとEnterpriseは、標準で学習に使われない</li><li>個人プランの扱いは、設定のプライバシー欄で確認する（本書では条件を確認できていない）</li><li>監査ログ、SCIM、データ保持期間の指定はEnterpriseの機能</li><li>秘密の鍵やパスワードは、どのプランでも貼り付けない</li></ul></div></div>
+</div></section>
+
+<section id="company"><div class="wrap">
+<h2>Anthropicは、<wbr>安全性を掲げて<wbr>2021年に生まれ、<wbr>2026年に上場した</h2>
+<p class="intro">使命は「人類の長期的な利益のために、高度なAIを責任をもって開発し維持すること」。利益だけでなく公益も目的に含める公益法人型企業（PBC）で、長期利益信託（LTBT）という独立した組織を置いています。</p>
+<div class="two"><div><h3>人と組織</h3><div class="scroll"><table><tbody>
+<tr><th>共同創業者</th><td>ダリオ・アモデイ（CEO）、ダニエラ・アモデイ、トム・ブラウン、ジャック・クラーク、ジャレッド・カプラン、サム・マキャンドリッシュ、クリストファー・オラー<br><span class="no">上場時の書類にもとづく7名。二次情報で確認</span></td></tr>
+<tr><th>取締役</th><td>ダリオ・アモデイ、ダニエラ・アモデイ、ヤスミン・ラザヴィ、リード・ヘイスティングス、クリス・リデル、ヴァス・ナラシンハン</td></tr>
+<tr><th>LTBT受託者</th><td>ベン・バーナンキ、リチャード・フォンテーン、ニール・バディ・シャー、クリストファー・スタッブス</td></tr>
+<tr><th>日本</th><td>2025年10月、アジア太平洋で最初の拠点を東京に開設。日本のAIセーフティ・インスティテュートと協力覚書を締結</td></tr>
+<tr><th>Claudeの名前</th><td>情報理論の父クロード・シャノンにちなむという説が広く知られる。公式の説明は確認できていない</td></tr></tbody></table></div></div>
+<div><h3>評価額の推移（10億ドル）</h3><div class="bars" id="vbars"></div>
+<p class="note">IPO以外は公式発表の調達後評価額。IPOは希薄化後の約1.5兆ドルで、報道にもとづく二次情報です。算出方法が異なるので、単純には比べられません。</p></div></div>
+<h3>上場と業績</h3>
+<div class="scroll"><table class="wide"><thead><tr><th>項目</th><th>内容</th><th>時点</th><th>確かさ</th></tr></thead><tbody>
+<tr><th>上場</th><td>ナスダック、銘柄コードANT。公開価格 $83、初日終値 $97.17</td><td>2026年11月18〜19日</td><td>報道（複数の記事で一致）</td></tr>
+<tr><th>年換算の売上（ランレート）</th><td>約810億ドル。直近の実績を1年分に引き伸ばした推計で、実際の年間売上ではない</td><td>2026年10月末</td><td>会社のIPO資料（検索経由で確認）</td></tr>
+<tr><th>調達額</th><td>813億ドルとする報道と935億ドルとする報道がある</td><td>2026年11月</td><td>数え方が違うため確定できず</td></tr></tbody></table></div>
+<p class="note">事実の記録であり、投資判断を勧めるものではありません。12月の株価は確認していません。</p>
+<h3>研究の歩み</h3>
+<div class="stack">
+<div><b>2022年12月</b><span><b>Constitutional AI</b>　原則の一覧をもとに、AI自身に答えを批評、修正させて無害さを学ばせる手法。</span></div>
+<div><b>2024年5月</b><span><b>Scaling Monosemanticity</b>　Claude 3 Sonnetの内部から、意味のある「特徴」を大量に取り出した。金門橋の特徴を強めて、橋になりきるClaudeも公開。</span></div>
+<div><b>2025年3月</b><span><b>Tracing the Thoughts</b>　言語をまたぐ共通の概念や、詩で韻を先に決めてから行を作る様子を観察した。</span></div>
+<div><b>2026年12月</b><span><b>Claude Conjectures</b>　Claudeと作った生物学の仮説を数百件公開し、検証する科学者への助成（最大1億ドル）を発表。</span></div></div>
+</div></section>
+
+<section id="glossary"><div class="wrap">
+<h2>用語集</h2>
+<p class="intro">Claudeの話によく出てくる言葉を、できるだけ短く説明します。</p>
+<div class="field" style="max-width:26em"><label for="gq">言葉を探す</label><input id="gq" type="search" placeholder="例：トークン"></div>
+<dl class="words" id="words" aria-live="polite"></dl>
+</div></section>
+
+<section id="quiz"><div class="wrap">
+<h2>力だめし。全10問</h2>
+<p class="intro">答えはすべてこのページの中にあります。</p>
+<div class="box" id="qbox" aria-live="polite"></div>
+</div></section>
+
+<section id="sources"><div class="wrap">
+<h2>出典と、<wbr>確かさについて</h2>
+<p class="intro">料金、仕様、性能は公式ページで確認しました。Claudeは更新が速いため、契約や実装の前には必ず最新の公式ページを見てください。</p>
+<div class="two"><div><h3>公式の情報源</h3><ul>
+<li><a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">Opus 5.6とSonnet 5.6の発表</a></li>
+<li><a href="https://platform.claude.com/docs/en/models/overview">モデル一覧</a>、<a href="https://platform.claude.com/docs/en/about-claude/pricing">API料金</a>、<a href="https://platform.claude.com/docs/en/build-with-claude/effort">effort</a></li>
+<li><a href="https://claude.com/pricing">プランと料金</a></li>
+<li><a href="https://code.claude.com/docs/en/overview">Claude Codeのドキュメント</a>、<a href="https://code.claude.com/docs/en/commands">コマンド一覧</a></li>
+<li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices">プロンプトの公式ガイド</a></li>
+<li><a href="https://www.anthropic.com/constitution">Claudeの憲法</a>、<a href="https://www.anthropic.com/responsible-scaling-policy">RSP</a></li>
+<li><a href="https://www.anthropic.com/company">会社概要</a>、<a href="https://www.anthropic.com/news/series-h">シリーズH</a>、<a href="https://www.anthropic.com/news/opening-our-tokyo-office">東京オフィス</a></li>
+<li><a href="https://www.anthropic.com/research/tracing-thoughts-language-model">Tracing the Thoughts</a>、<a href="https://www.anthropic.com/research/constitutional-ai-harmlessness-from-ai-feedback">Constitutional AI</a></li></ul></div>
+<div><h3>二次情報に頼ったところ</h3><ul>
+<li>年表の月日の一部は<a href="https://github.com/jqueryscript/anthropic-claude-timeline">公開タイムライン</a></li>
+<li>上場の価格、初値、時価総額は報道の要約</li>
+<li>共同創業者の一覧は、上場書類を紹介した記事</li>
+<li>性能の数字はAnthropic自身の測定や引用で、第三者による再現は確認していない</li></ul></div></div>
+</div></section>
+</main>
+<footer><div class="wrap"><p>Claude大全は非公式のまとめです。ClaudeとAnthropicは、Anthropic, PBCの商標です。内容は2026年12月24日時点のもので、その後の変更は反映されていません。</p></div></footer>
+
+<dialog id="dlg" aria-label="索引"><form method="dialog"><label class="vh" for="sq">索引を検索</label><input id="sq" type="search" placeholder="モデル、製品、コマンド、用語など" autocomplete="off"><button class="btn">閉じる</button></form><ul id="hits"></ul></dialog>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* 選択ボタンの列をつくる。items は [値, 表示名] */
+const picker=(id,items,on,first=0)=>{const box=$('#'+id);
+  if(items)box.innerHTML=items.map(([v,t],i)=>`<button type="button" data-v="${esc(v)}" aria-pressed="${i===first}">${esc(t)}</button>`).join('');
+  const set=v=>{$$('button',box).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));on(v)};
+  box.addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(b.dataset.v)});return set};
+const bars=rows=>rows.map(([n,v,t,k=''])=>`<div class="bar ${k}"><span>${n}</span><i style="--v:${v}%"></i><span>${t}</span></div>`).join('');
+
+/* ---------- 部 ---------- */
+const PARTS=[['overview','早わかり','全体像と読み方の案内'],['models','モデル','4階級の違いと歴代の状態'],['bench','性能','試験の成績を比べる'],['timeline','年表','2021年から今日まで'],['products','製品','アプリ、道具、つなぎ先'],['pricing','料金','診断と費用の計算'],['mechanism','仕組み','文脈、道具、MCP'],['code','Code','導入とコマンド辞典'],['api','API','組み込みの基本'],['prompt','指示術','うまく頼むコツ'],['safety','安全','憲法と安全装置'],['company','会社','Anthropicの歩み'],['glossary','用語','短い言葉の説明']];
+$('#tabs').innerHTML=PARTS.map(p=>`<li><a href="#${p[0]}">${p[1]}</a></li>`).join('');
+$('#toc').innerHTML=[...PARTS,['quiz','力だめし','全10問のクイズ']].map(p=>`<li><a href="#${p[0]}"><b>${p[1]}</b><span>${p[2]}</span></a></li>`).join('');
+const tabs=$$('#tabs a'),nav=$('.tabs');
+const spy=()=>{let cur='';for(const s of $$('main>section'))if(s.getBoundingClientRect().top<innerHeight*.4)cur=s.id;
+  for(const a of tabs){const on=a.hash==='#'+cur;if(on&&!a.hasAttribute('aria-current')){a.setAttribute('aria-current','true');if(nav.scrollWidth>nav.clientWidth)nav.scrollTo({left:a.offsetLeft-60})}else if(!on)a.removeAttribute('aria-current')}};
+let tick=0;addEventListener('scroll',()=>{if(!tick){tick=1;requestAnimationFrame(()=>{tick=0;spy()})}},{passive:true});
+
+/* ---------- 本の装画：文学形式を図にしたもの ---------- */
+const art={
+haiku(){let s='';[5,7,5].forEach((n,c)=>{for(let i=0;i<n;i++)s+=`<circle cx="${76-c*26}" cy="${20+c*14+i*22}" r="7.5" fill="currentColor"/>`});return s},
+sonnet(){const w=[78,70,82,66,80,72,76,68,82,70,74,66,60,64];let y=4,s="";w.forEach((l,i)=>{if([4,8,12].includes(i))y+=11;s+=`<rect x="8" y="${y}" width="${l}" height="5" fill="currentColor"/>`;y+=10.6});return s},
+opus(){let s='';for(let g=0;g<4;g++){const y=8+g*50;for(let i=0;i<5;i++)s+=`<path d="M2 ${y+i*6}H98" stroke="currentColor" stroke-width="1"/>`;
+ [[14,18],[32,12],[50,21],[68,6],[86,15]].forEach(([x,d],i)=>{const h=y+(d+g*7+i*g*3)%25;s+=`<ellipse cx="${x}" cy="${h}" rx="4.6" ry="3.5" fill="currentColor" transform="rotate(-18 ${x} ${h})"/><path d="M${x+4} ${h}V${h-19}" stroke="currentColor" stroke-width="1.6"/>`})}return s},
+fable(){return `<circle cx="74" cy="34" r="17" fill="none" stroke="currentColor" stroke-width="3"/>
+<path d="M0 104C26 84 46 96 60 90S88 78 100 84" fill="none" stroke="currentColor" stroke-width="3"/>
+<g fill="currentColor"><ellipse cx="36" cy="70" rx="15" ry="10"/><circle cx="53" cy="60" r="7.5"/><ellipse cx="47" cy="42" rx="3.4" ry="13" transform="rotate(-14 47 42)"/><ellipse cx="56" cy="42" rx="3.4" ry="13" transform="rotate(8 56 42)"/><circle cx="21" cy="65" r="4.5"/><path d="M28 76l-10 9h9l8-6zM44 76l12 8h-9l-8-5z"/></g>
+<path d="M0 182H100" stroke="currentColor" stroke-width="3"/>
+<g fill="currentColor"><path d="M18 166a27 27 0 0 1 54 0z"/><ellipse cx="82" cy="158" rx="9" ry="6.5"/><rect x="24" y="166" width="10" height="14" rx="3"/><rect x="56" y="166" width="10" height="14" rx="3"/><path d="M18 166l-9 6 11 0z"/></g>`},
+mythos(){const p=[[18,20],[46,38],[80,18],[62,72],[86,104],[40,98],[14,128],[52,146],[78,176],[24,182]],l=[[0,1],[1,2],[1,3],[3,4],[3,5],[5,6],[5,7],[7,8],[7,9]];
+ return l.map(([a,b])=>`<path d="M${p[a]}L${p[b]}" stroke="currentColor" stroke-width="1.4"/>`).join('')+p.map(([x,y],i)=>{const r=i%3?6:10;return `<path fill="currentColor" d="M${x} ${y-r}L${x+r*.25} ${y-r*.25}L${x+r} ${y}L${x+r*.25} ${y+r*.25}L${x} ${y+r}L${x-r*.25} ${y+r*.25}L${x-r} ${y}L${x-r*.25} ${y-r*.25}Z"/>`}).join('')}};
+const svgArt=k=>`<svg viewBox="0 0 100 200" aria-hidden="true">${art[k]()}</svg>`;
+
+/* ---------- モデル ---------- */
+const M=[
+{k:'haiku',n:'Haiku 5.5',jp:'俳句',c:'#fff',i:'#7d1538',w:.72,h:62,id:'claude-haiku-5-5',form:'五・七・五の短い詩',what:'分類、抽出、振り分けのような、数が多くて急ぐ仕事のためのモデル。',in:.1,out:.5,cr:.01,sp:'最速',ef:'medium',kn:'2026年6月',ret:'2027年10月7日',rel:'2026年10月7日',good:'問い合わせの仕分け、大量データの整形、サブエージェントの手足',bad:'判断の難しい長い作業。10万トークンを超える入力は単価が5倍になる'},
+{k:'sonnet',n:'Sonnet 5.6',jp:'十四行詩',c:'#f7b500',i:'#3a0818',w:.9,h:73,id:'claude-sonnet-5-6',form:'14行からなる詩',what:'速さと賢さの釣り合いがよい万能型。無料プランの標準モデル。',in:2,out:10,cr:.1,sp:'速い',ef:'medium',kn:'2026年10月',ret:'2027年12月21日',rel:'2026年12月21日',good:'日々の文書作成、コードレビュー、量のある定型業務',bad:'最高の深さが要る難題。5.5より道具を多く使い、費用が約1割増える場合がある'},
+{k:'opus',n:'Opus 5.6',jp:'作品',c:'#1d5a73',i:'#fff',w:1.15,h:85,id:'claude-opus-5-6',form:'音楽などの大きな作品',what:'公式が最初の一択に勧める主力。長いコーディングや知識労働に強い。',in:4,out:20,cr:.2,sp:'中くらい',ef:'medium',kn:'2026年10月',ret:'2027年12月21日',rel:'2026年12月21日',good:'設計を含む開発、長い資料の読み込みと検証、図表や画面の理解',bad:'AIの事前学習研究、生物学や暗号の一部は旧モデルに切り替わる。原則30日のデータ保持が必要'},
+{k:'fable',n:'Fable 5.2',jp:'寓話',c:'#e9b7a8',i:'#3a0818',w:1.15,h:96,id:'claude-fable-5-2',form:'教訓をふくむ短い物語',what:'誰でも使える中で最上位の階級。難しい推論と、長時間の自律作業向け。',in:8,out:40,cr:.2,sp:'中くらい',ef:'high',kn:'2026年6月',ret:'2027年11月9日',rel:'2026年11月9日',good:'Opus 5.6の高いeffortでも届かなかった難題、何時間もかかる自律作業',bad:'日常の用途には割高。Proプランでは追加クレジットが必要'},
+{k:'mythos',n:'Mythos 5.2',jp:'神話',c:'#21131a',i:'#f7d774',w:.9,h:96,id:'claude-mythos-5-2',form:'世界の成り立ちを語る物語',what:'Fable 5.2と中身は同じで、一部の安全装置を外した版。審査を通った組織だけが使える。',in:8,out:40,cr:.2,sp:'中くらい',ef:'high',kn:'未確認',ret:'未確認',rel:'2026年11月9日',good:'認証を受けた組織による、防御目的のセキュリティや生命科学の研究',bad:'一般の個人や企業は使えない。その場合はFable 5.2を選ぶ'}];
+const usd=v=>'$'+(v<1?v.toFixed(2):v);
+$('#shelf').innerHTML=M.map(m=>`<button class="book" type="button" data-k="${m.k}" style="--c:${m.c};--i:${m.i};--w:${m.w};--h:${m.h}%" aria-label="${m.n}の項を開く">${svgArt(m.k)}<b>${m.n.split(' ')[0]}</b><small>${m.jp}</small></button>`).join('');
+const showModel=picker('mpick',M.map(m=>[m.k,m.n]),k=>{const m=M.find(x=>x.k===k);
+$('#vol').innerHTML=`<div class="plate" style="--c:${m.c};--i:${m.i}">${svgArt(k)}</div><div><h3>${m.n}</h3><p class="what">${m.what}</p>
+<dl class="spec"><div class="big"><dt>入力（100万トークン）</dt><dd>${usd(m.in)}${k==='haiku'?'〜':''}</dd></div><div class="big"><dt>出力（100万トークン）</dt><dd>${usd(m.out)}${k==='haiku'?'〜':''}</dd></div>
+<div><dt>文脈 / 最大出力</dt><dd>100万 / 12.8万</dd></div><div><dt>公開日</dt><dd>${m.rel}</dd></div><div><dt>知識の時点</dt><dd>${m.kn}</dd></div><div><dt>モデルID</dt><dd><code>${m.id}</code></dd></div><div><dt>名前の由来になった形式</dt><dd>${m.form}</dd></div></dl>
+<div class="fit"><p><b>向いている</b>${m.good}</p><p><b>気をつける</b>${m.bad}</p></div></div>`},2);
+showModel('opus');
+$('#shelf').addEventListener('click',e=>{const b=e.target.closest('.book');if(b){showModel(b.dataset.k);$('#models').scrollIntoView()}});
+$('#mtable').innerHTML=M.map(m=>`<tr><th>${m.n}</th><td class="n">${usd(m.in)}</td><td class="n">${usd(m.out)}</td><td class="n">${usd(m.cr)}</td><td>${m.sp}</td><td>${m.ef}</td><td>${m.kn}</td><td>${m.ret}</td></tr>`).join('');
+
+const OLD=[['Fable 5.1','2026-09-01','現役','$10 / $50'],['Fable 5','2026-06-09','現役','$10 / $50'],['Opus 5.5','2026-09-22','現役','$4 / $20'],['Opus 5','2026-07-24','現役','$5 / $25'],['Opus 4.8','2026-05-28','現役','$5 / $25'],['Opus 4.7','2026-04-16','現役','$5 / $25'],['Opus 4.6','2026-02-05','現役','$5 / $25'],['Sonnet 5.5','2026-09-28','現役','$2 / $10'],['Sonnet 5','2026-06-30','現役','$2 / $10'],['Sonnet 4.6','2026-02-17','現役','$3 / $15'],['Haiku 4.5','2025-10-15','現役','$1 / $5'],
+['Opus 4.5','2025-11-24','引退予定','$5 / $25','2027年1月22日に引退'],
+['Sonnet 4.5','2025-09-29','引退','$3 / $15','2026年11月30日'],['Opus 4.1','2025-08-05','引退','$15 / $75','2026年8月5日'],['Opus 4','2025-05-22','引退','$15 / $75','2026年6月15日'],['Sonnet 4','2025-05-22','引退','$3 / $15','2026年6月15日'],['Sonnet 3.7','2025-02-24','引退','','2026年2月19日'],['Haiku 3.5','2024-11-04','引退','','2026年2月19日'],['Sonnet 3.5','2024-06-21','引退','','2025年10月28日'],['Haiku 3','2024-03-13','引退','','2026年4月20日'],['Opus 3','2024-03-04','引退','','2026年1月5日'],['Sonnet 3','2024-03-04','引退','','2025年7月21日'],['Claude 2.1','2023-11-21','引退','','2025年7月21日'],['Claude 2','2023-07-11','引退','','2025年7月21日']];
+const oshow=picker('opick',[['','すべて'],['現役','現役'],['引退予定','引退予定'],['引退','引退済み']],v=>{$('#otable').innerHTML=OLD.filter(o=>!v||o[2]===v).map(o=>`<tr><th>${o[0]}</th><td style="white-space:nowrap">${o[1].replace(/-/g,'/')}</td><td class="${o[2]==='現役'?'yes':''}">${o[2]}${o[4]?`<br><span class="no" style="font-weight:400">${o[4]}</span>`:''}</td><td class="n">${o[3]||'―'}</td></tr>`).join('')},1);oshow('現役');
+
+/* ---------- 性能 ---------- */
+const B=[
+['FrontierCode 2.0','自律コーディング','大きめの開発課題を、最初から最後まで自力で解けるかを測ります。Sonnet 5.6が、単価4倍のFable 5.2を上回りました。',100,'%',[['Opus 5.6',57.6,'a'],['Sonnet 5.6',52.1,'a'],['Fable 5.2',50.2,'b'],['Opus 5.5',47.3,'b'],['Sonnet 5.5',42.2,'b'],['Gemini 4 Neon',46.2],['GPT-6.3 Astra',44.1]]],
+['Terminal-Bench 4.1','端末操作','ターミナルでの作業能力を測ります。差は小さく、Sonnet 5.6は前世代の5.5をわずかに下回りました。',100,'%',[['Opus 5.6',73,'a'],['Opus 5.5',69.2,'b'],['Sonnet 5.5',68.8,'b'],['Fable 5.2',68,'b'],['Sonnet 5.6',67.9,'a'],['GPT-6.3 Astra',67.3],['Gemini 4 Neon',65.2]]],
+['Terminal-Bench-Science','科学の計算作業','科学分野の計算やデータ処理を、端末上でこなす力を測ります。Opus 5.6とGPT-6.3 Astraの差は0.4ポイントで、ほぼ並んでいます。',100,'%',[['Opus 5.6',79.3,'a'],['GPT-6.3 Astra',78.9],['Sonnet 5.6',74.9,'a'],['Fable 5.2',74.6,'b'],['Gemini 4 Neon',70.5],['Sonnet 5.5',59.9,'b'],['Opus 5.5',58.7,'b']]],
+['AA指数','総合','外部機関Artificial Analysisの総合指数です。複数の試験をまとめた点数で、％ではありません。',80,'',[['Opus 5.6',65,'a'],['Fable 5.2',62,'b'],['GPT-6.3 Astra',61],['Sonnet 5.6',59,'a'],['Gemini 4 Neon',59],['Opus 5.5',55,'b'],['Sonnet 5.5',52,'b']]],
+['AutomationBench 1.5','業務の自動化','業務の自動化課題です。ここではGemini 4 Neonが首位で、Claudeがすべてで勝っているわけではありません。',100,'%',[['Gemini 4 Neon',71],['Opus 5.6',63,'a'],['Sonnet 5.6',50,'a'],['Fable 5.2',45,'b'],['GPT-6.3 Astra',45],['Sonnet 5.5',35,'b'],['Opus 5.5',27,'b']]],
+['HealthBench Pro','医療の専門知識','医療の専門的な問いへの答えを採点します。成績が高くても、診断や治療の判断は医師に委ねてください。',100,'%',[['Opus 5.6',76.7,'a'],['Sonnet 5.6',76.1,'a'],['Gemini 4 Neon',75.1],['GPT-6.3 Astra',72],['Opus 5.5',71.4,'b'],['Fable 5.2',71.1,'b'],['Sonnet 5.5',70.8,'b']]],
+['BenchCAD 2.1','立体の設計','CADで部品を設計する力を測ります（道具あり）。前世代からの伸びが特に大きい分野です。',100,'%',[['Opus 5.6',91.4,'a'],['Fable 5.2',83.5,'b'],['Sonnet 5.6',82,'a'],['GPT-6.2 Sol',73.1],['Opus 5.5',65.3,'b'],['Sonnet 5.5',60.9,'b']]],
+['RoboDojo Sim','ロボット操作','シミュレーター内のロボットを動かす課題です。測定はAnthropicが自社で行いました。',100,'%',[['Opus 5.6',82.2,'a'],['GPT-6.3 Astra',75.5],['Fable 5.2',64.9,'b'],['Sonnet 5.6',59.6,'a'],['GPT-6.2 Sol',53.2],['Opus 5.5',39.4,'b'],['Sonnet 5.5',37.6,'b']]]];
+const bshow=picker('bpick',B.map((b,i)=>[String(i),b[1]]),v=>{const b=B[v];$('#bbars').innerHTML=bars([...b[5]].sort((x,y)=>y[1]-x[1]).map(r=>[r[0],r[1]/b[3]*100,r[1]+b[4],r[2]]));$('#btext').innerHTML=`<h3>${b[0]}</h3><p>${b[2]}</p><p class="note">各モデルの最高設定での値。棒の右端は${b[3]}${b[4]||'点'}です。</p>`});bshow('0');
+
+/* ---------- 年表 ---------- */
+const L=[['初代',55],['Haiku',140],['Sonnet',225],['Opus',310],['Fable',390]];
+const T=[['1','2023-03-14',0,'最初の一般公開モデル。'],['2','2023-07-11',0,'より長い返答とAPIの提供。Web版の公開ベータも始まった。'],['2.1','2023-11-21',0,'文脈が20万トークンに。'],
+['3','2024-03-13',1,'Claude 3の軽量版。'],['3.5','2024-11-04',1,'3.5世代の軽量版。'],['4.5','2025-10-15',1,'4.5世代の軽量版。'],['5.5','2026-10-07',1,'文脈が100万トークンに広がり、単価は4.5の10分の1に。',1],
+['3','2024-03-04',2,'Haiku、Sonnet、Opusの3階級が登場。'],['3.5','2024-06-21',2,'Artifactsとともに公開。10月の改良版で画面操作に対応。'],['3.7','2025-02-24',2,'すぐ答えるか、じっくり考えるかを選べるように。Claude Codeも同時に公開。'],['4','2025-05-22',2,'Claude 4世代。'],['4.5','2025-09-29',2,'エージェント、コーディング、画面操作向け。'],['4.6','2026-02-17',2,'幅広い底上げ。'],['5','2026-06-30',2,'$2 / $10という価格を定着させた。'],['5.5','2026-09-28',2,'Sonnet 5より30%以上速く出力。'],['5.6','2026-12-21',2,'定型業務の信頼性を高め、無料プランの標準に。',1],
+['3','2024-03-04',3,'Claude 3の最上位。'],['4','2025-05-22',3,'長時間のエージェント作業へ。'],['4.1','2025-08-05',3,'コーディングの精度を改善。'],['4.5','2025-11-24',3,'価格を$15 / $75から$5 / $25へ引き下げ。'],['4.6','2026-02-05',3,'計画力を強化し、100万トークンの文脈をベータ提供。'],['4.7','2026-04-16',3,'高解像度の画像理解と、難しい開発作業。'],['4.8','2026-05-28',3,'長い作業での信頼性を改善。'],['5','2026-07-24',3,'適応的な思考が標準で有効に。'],['5.5','2026-09-22',3,'多くの作業でFable 5.1に並び、$4 / $20へ値下げ。'],['5.6','2026-12-21',3,'図表や画面の理解、検証の丁寧さが向上。',1],
+['5','2026-06-09',4,'Opusの上に新しい階級が登場。制限つきのMythos 5も同時に公開。'],['5.1','2026-09-01',4,'長い自律作業を強化。'],['5.2','2026-11-09',4,'出力が最大30%速くなり、価格も$8 / $40に。',1]];
+const x0=Date.UTC(2023,0,1),x1=Date.UTC(2027,0,20),X=d=>80+(Date.parse(d)-x0)/(x1-x0)*1025;
+{let s='';for(let y=2023;y<2027;y++){const x=X(y+'-01-01');s+=`<path d="M${x} 20V415" stroke="var(--rule)"/><text class="yr" x="${x+6}" y="16">${y}年</text>`}
+L.forEach(([n,y])=>s+=`<path d="M80 ${y}H1105" stroke="var(--rule)" stroke-width="2"/><text x="0" y="${y+5}" style="font-weight:700">${n}</text>`);
+const cnt={};T.forEach((t,i)=>{const y=L[t[2]][1],x=X(t[1]),up=(cnt[t[2]]=(cnt[t[2]]||0)+1)%2;s+=`<g role="button" tabindex="0" data-i="${i}" class="${t[4]?'now':''}" aria-label="${t[2]?L[t[2]][0]:'Claude'} ${t[0]}、${t[1]}"><rect x="${x-13}" y="${y-30}" width="26" height="60" fill="transparent"/><circle cx="${x}" cy="${y}" r="9"/><text x="${x}" y="${up?y-16:y+27}" text-anchor="middle">${t[0]}</text></g>`});
+const box=$('#lanes').parentElement;if(box.clientWidth<900){L.forEach(([n,y])=>s+=`<text x="1122" y="${y+5}" style="font-weight:700">${n}</text>`);$('#lanes').setAttribute('viewBox','0 0 1190 430');$('#lanes').style.minWidth='1190px'}
+$('#lanes').innerHTML=s;box.scrollLeft=9999}
+const jd=d=>{const[a,b,c]=d.split('-');return `${a}年${+b}月`+(c?`${+c}日`:'')};
+const tell=i=>{const t=T[i];$$('#lanes g').forEach(g=>g.setAttribute('aria-pressed',g.dataset.i==i));$('#told').innerHTML=`<b>${t[2]?L[t[2]][0]:'Claude'} ${t[0]}</b><p>${jd(t[1])}公開。${t[3]}</p>`};
+$('#lanes').addEventListener('click',e=>{const g=e.target.closest('g[data-i]');if(g)tell(g.dataset.i)});
+$('#lanes').addEventListener('keydown',e=>{const g=e.target.closest('g[data-i]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tell(g.dataset.i)}});
+tell(T.findIndex(t=>t[2]===3&&t[4]));
+
+const E=[['2021','会社','Anthropic設立。5月に1億2,400万ドルを調達'],['2022-12-15','研究','Constitutional AIの手法を発表'],['2023-03-14','モデル','Claudeを一般公開'],['2023-05','モデル','文脈を9,000から10万トークンに拡張'],['2023-07-11','モデル','Claude 2を公開'],['2023-09','製品','有料プランを開始'],['2023-11-21','モデル','Claude 2.1。文脈が20万トークンに'],['2024-03-04','モデル','Claude 3。Haiku、Sonnet、Opusの3階級に'],['2024-05','研究','Claude 3 Sonnetの内部を解析。金門橋のClaudeも話題に'],['2024-06-21','モデル','Claude 3.5 SonnetとArtifacts'],['2024-08','開発者','プロンプトキャッシュを発表'],['2024-10-22','製品','画面操作（computer use）を公開ベータで提供'],['2024-10','製品','デスクトップアプリを公開'],['2024-11','開発者','MCPを公開規格として発表'],['2025-02-24','製品','Claude Codeを研究プレビューで公開'],['2025-03-03','会社','シリーズE。35億ドルを調達、評価額615億ドル'],['2025-03','製品','Web検索に対応'],['2025-04','製品','ResearchとMaxプランが登場'],['2025-05-22','モデル','Claude 4世代を公開'],['2025-09-02','会社','シリーズF。130億ドルを調達、評価額1,830億ドル'],['2025-10','製品','Skillsが登場。Claude CodeのWeb版も公開'],['2025-10-29','会社','東京オフィスを開設。アジア太平洋で最初'],['2025-12-09','開発者','MCPをLinux Foundation傘下の財団に寄贈'],['2026-01','製品','Claude Coworkが登場'],['2026-02-12','会社','シリーズG。300億ドルを調達、評価額3,800億ドル'],['2026-03','製品','Claude Codeに自動モード'],['2026-04-07','モデル','Mythos Previewを限定公開'],['2026-04','開発者','Managed Agentsを発表'],['2026-04','製品','Claude Designを研究プレビューで公開'],['2026-05-28','会社','シリーズH。650億ドルを調達、評価額9,650億ドル'],['2026-06-09','モデル','Fable 5とMythos 5。Opusより上の階級が誕生'],['2026-06-23','製品','Claude Tag。Slackの中で働くClaude'],['2026-07-24','モデル','Opus 5を公開'],['2026-08-20','製品','無料学習サイトClaude Academyを公開'],['2026-09-16','製品','会話とCoworkの統合を開始'],['2026-09-22','モデル','Opus 5.5。価格を2割引き下げ'],['2026-10-07','モデル','Haiku 5.5。文脈が100万トークンに'],['2026-10-21','開発者','新しいAPIバージョン2026-10-21を公開'],['2026-10-30','製品','Max 20xに代わりUltraプランが登場'],['2026-11-09','モデル','Fable 5.2とMythos 5.2を公開'],['2026-11-19','会社','ナスダックに上場（ANT）'],['2026-11-23','製品','GitHubのPRを支援するClaude Shipがベータに'],['2026-12-01','製品','Apple Watchに対応'],['2026-12-10','製品','Claude Duetが待機リストなしで利用可能に'],['2026-12-17','研究','Claude Conjecturesを公開'],['2026-12-21','モデル','Opus 5.6とSonnet 5.6を公開'],['2026-12-21','製品','立体を設計できる3D Buildsが登場']];
+picker('cpick',[['','すべて'],...['モデル','製品','開発者','会社','研究'].map(x=>[x,x])],v=>{$('#chron').innerHTML=E.filter(e=>!v||e[1]===v).reverse().map(e=>`<li><time>${e[0].replace(/-/g,'/')}</time><em>${e[1]}</em><span>${e[2]}</span></li>`).join('');$('#chron').scrollTop=0})('');
+
+/* ---------- 製品 ---------- */
+const G=[
+['Claude（Web、PC、スマホ）','使う場所','会話から始まり、調査、資料作り、ファイル操作まで続けて頼める中心のアプリ。Apple Watchにも対応。','全プラン'],
+['Claude Code','開発','コードを読み、書き、試す開発用エージェント。','Pro以上、API'],
+['Claude Duet','任せる','つないだメールや予定を見て、朝の要点整理や下準備を自分から始める。支払いや削除の前には確認する。','Pro、Max、Ultra、Team。欧州の一部は対象外'],
+['Claude Tag','任せる','Slackのチャンネルで@Claudeと呼ぶと、スレッドの中で仕事を引き受ける。','Team、Enterprise'],
+['Claude in Chrome','使う場所','ブラウザの中でページを読み、入力や操作を代行する拡張機能。','Pro以上'],
+['Claude for Microsoft 365','使う場所','Word、Excel、PowerPoint、Outlookの中で編集を手伝う。','有料プラン'],
+['Claude for Google Workspace','使う場所','ドキュメント、スプレッドシート、スライドの横で編集を手伝う。','有料プラン、ベータ'],
+['画面操作（computer use）','任せる','デスクトップの画面を見て、許可したアプリをマウスとキーボードで操作する。','Pro以上。TeamとEnterpriseはベータ'],
+['音声','使う場所','話して会話し、口述で書く。口述は60言語、音声会話は50言語に対応。','全プラン。一部機能は有料'],
+['Artifacts','つくる','会話の横で、動くページやアプリ、図を作って共有できる。','全プラン'],
+['Docs / Slides','つくる','共同編集できる文書とスライド。WordやPowerPointの形式にも書き出せる。','全プラン'],
+['Sheets / Whiteboards','つくる','表計算と、みんなで描ける白板。2026年12月に正式版。','全プランへ順次提供'],
+['Claude Design','つくる','画面やポスターなど、見た目を設計するための作業台。','全プラン'],
+['Claude Data','つくる','データ倉庫や業務アプリにつなぎ、更新されるダッシュボードを作る。','有料プラン'],
+['Claude Motion','つくる','文字や図の動画を、コードで作ってMP4に書き出す。','Team、Enterprise'],
+['3D Builds','つくる','立体物を設計し、検証して、3Dプリントやレーザー加工用に書き出す。2026年12月21日登場。','提供範囲は未確認'],
+['Research','考える','多数の情報源を調べ、出典つきの報告にまとめる。','Pro以上'],
+['Projects','考える','資料と指示をまとめた作業部屋。会話をまたいで前提を引き継ぐ。','Pro以上'],
+['メモリー','考える','会話をまたいで好みや背景を覚える。中身は確認、編集、削除できる。','全プラン'],
+['Skills','広げる','手順や社内ルールを覚えさせ、必要なときに自動で使わせる。','コード実行が使えるプラン'],
+['コネクタ','広げる','Gmail、Slack、Notionなどのサービスとつなぐ。中身はMCP。','全プラン。機能により異なる'],
+['プラグイン','広げる','Skillsやコネクタをひとまとめに導入できる詰め合わせ。Marketplaceで探せる。','プランにより異なる'],
+['Claude Ship','開発','GitHubのPRをレビューし、指摘や失敗したテストを直し、承認規則を適用する。','Team、Enterprise、ベータ'],
+['Claude Security','開発','コード全体を継続的に調べ、脆弱性を検証して修正案を出す。','Enterprise、公開ベータ'],
+['Claude Platform（API）','開発','自社サービスに組み込むためのAPIと管理画面。','従量課金'],
+['Managed Agents','開発','エージェントの実行環境ごとAnthropicに任せる。','API、ベータ'],
+['Claude Science','専門分野','科学研究のための作業環境。プラグインとして本体に統合された。','Pro以上。TeamとEnterpriseは管理者が有効化'],
+['Claude for Government','専門分野','FedRAMP High認可環境で動く、米国の政府機関向け。','米国の連邦、州の機関'],
+['業種別パッケージ','専門分野','医療、金融、法務、製造、教育、非営利、小規模事業者向けの手順と接続。','内容により異なる'],
+['Claude Meetings','任せる','Google Meetに参加者として入り、会議を記録して次の作業につなぐ。','Team、Enterprise、ベータ'],
+['Claude Academy','考える','講座と修了バッジのある公式の学習サイト。','公開']];
+picker('gpick',[['','すべて'],...['使う場所','任せる','つくる','考える','広げる','開発','専門分野'].map(x=>[x,x])],v=>{$('#goods').innerHTML=G.filter(g=>!v||g[1]===v).map(g=>`<article><h4>${g[0]}</h4><p>${g[2]}</p><p class="st">${g[3]}</p></article>`).join('')})('');
+
+/* ---------- 料金 ---------- */
+const P=[['Free','$0','$0','ずっと無料','ずっと無料',['SonnetとHaiku','Web検索、ファイル作成、Artifacts','メモリー']],
+['Pro','$20','$17','月額','月額。年$200を一括払い',['Freeより多い利用量','Opus','Claude Code','Research、Projects','Fableは追加クレジットで']],
+['Max','$100','$100','月額','月払いのみ',['Proの5倍の利用量','Fableを週の枠の50%まで','月$100のAPIクレジット','混雑時の優先']],
+['Ultra','$200','$200','月額','月払いのみ',['週の枠がProの10倍','確認済みなら5時間枠なし','Fableを週の枠の50%まで','月$200のAPIクレジット']],
+['Team','$25','$20','1席の月額。2〜150席','1席の月額、年払い。2〜150席',['Proより多い利用量','上位席は月$125、年払い$100','SSO、一括請求','標準で学習に使われない']],
+['Enterprise','$20','$20','1席の月額と従量。年契約のみ','1席の月額と従量。20席から',['利用分はAPI単価で請求','SCIM、監査ログ、権限管理','データ保持期間の指定','HIPAA対応の構成']]];
+const setPay=picker('ppick',null,v=>{$('#plans').innerHTML=P.map(p=>`<article><h4>${p[0]}</h4><p class="yen">${p[v==='y'?2:1]}</p><p class="per">${p[v==='y'?4:3]}</p><ul>${p[5].map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('')});setPay('m');
+
+const D=[['who','誰が使いますか',[['me','自分だけ'],['team','チーム（2〜150人）'],['org','会社全体、厳しい管理が必要'],['app','自分のプログラムから呼ぶ']]],['what','主な用途は',[['chat','質問や文章'],['doc','調査や資料作り'],['code','コーディング']]],['much','使う量は',[['few','週に数回'],['day','毎日少しずつ'],['all','一日中'],['multi','一日中、複数を並列に']]]];
+const ds={who:'me',what:'doc',much:'day'};
+$('#diag').innerHTML=D.map(q=>`<fieldset><legend>${q[1]}</legend><div class="pick" id="d-${q[0]}"></div></fieldset>`).join('');
+const judge=()=>{let p,w,m;const c=ds.what==='code',heavy=ds.much==='all'||ds.much==='multi';
+if(ds.who==='app'){p='API（従量課金）';w='定額プランはプログラムからの大量利用を想定していません。最低$5のクレジットで始め、下の計算で月額を見積もってください。'}
+else if(ds.who==='org'){p='Enterprise';w='監査ログ、SCIM、権限管理、保持期間の指定が必要ならEnterpriseです。20席からで、席料に加えて使った分がかかります。'}
+else if(ds.who==='team'){p=heavy?'Team（上位席を混ぜる）':'Team（標準席）';w=heavy?'よく使う人だけを上位席（標準の5倍）にし、残りは標準席にすると無駄が出ません。':'1席月$25、年払いなら$20。請求とSSOをまとめられ、入力は標準で学習に使われません。'}
+else if(ds.much==='multi'){p='Ultra';w='週の枠がProの10倍あります。まずMaxで試し、実際に枠を使い切ってから上げるほうが無難です。'}
+else if(ds.much==='all'){p='Max';w='Proの5倍の利用量に、Fableと月$100のAPIクレジットが付きます。先にProで1か月、枠に当たるかを確かめるのも手です。'}
+else if(c||ds.what==='doc'&&ds.much==='day'){p='Pro';w=c?'Claude Codeは無料プランに含まれません。Proから始め、枠が足りなければMaxへ。':'ResearchとProjectsが使え、Opusも選べます。月$20なので、1か月試して判断できます。'}
+else{p='Free';w='週に数回の利用や軽い質問なら無料で足ります。上限に何度も当たるようになったらProを検討してください。'}
+m=ds.who==='app'?'モデルは、Opus 5.6で品質を確かめてから、SonnetやHaikuで足りるかを試す。':p==='Free'?'モデルは、標準のSonnet 5.6のままで十分。':c?'モデルは、Opus 5.6を主役に。軽い修正はSonnet 5.6。':'モデルは、普段はSonnet 5.6、込み入った仕事はOpus 5.6。';
+$('#ans').innerHTML=`<p>おすすめ</p><b>${p}</b><p style="margin-top:12px">${w}</p><p>${m}</p>`};
+D.forEach(q=>picker('d-'+q[0],q[2],v=>{ds[q[0]]=v;judge()},q[2].findIndex(o=>o[0]===ds[q[0]])));judge();
+
+const lg=(v,a,b)=>{const n=a*Math.pow(b/a,v/100),p=Math.pow(10,Math.floor(Math.log10(n))-1);return Math.round(n/p)*p},nf=n=>n.toLocaleString('ja-JP');
+const calc=()=>{const i=lg(+$('#cin').value,100,900000),o=lg(+$('#cout').value,50,100000),r=Math.max(0,+$('#creq').value||0),c=+$('#ccache').value/100,b=$('#cbatch').checked?.5:1,y=Math.max(0,+$('#crate').value||0);
+$('#cinv').textContent=nf(i)+'トークン';$('#coutv').textContent=nf(o)+'トークン';$('#ccachev').textContent=Math.round(c*100)+'%';
+const rows=M.filter(m=>m.k!=='mythos').map(m=>{const k=m.k==='haiku'&&i>1e5?5:1;return[m.n,(i*(1-c)*m.in+i*c*m.cr+o*m.out)*k*b*r/1e6]}),mx=Math.max(...rows.map(x=>x[1]),1e-9);
+$('#cbars').innerHTML='<p style="font-weight:700">1か月の費用</p>'+rows.map(([n,v])=>`<div class="bar a" style="grid-template-columns:6em minmax(0,1fr) 8.4em"><span>${n}</span><i style="--v:${v/mx*100}%"></i><span>$${v<10?v.toFixed(2):nf(Math.round(v))}<br><small style="font-weight:400;font-size:14px">約${nf(Math.round(v*y))}円</small></span></div>`).join('')};
+['cin','cout','creq','ccache','cbatch','crate'].forEach(i=>$('#'+i).addEventListener('input',calc));calc();
+
+/* ---------- 仕組み ---------- */
+const S=[['指示を読む','「ログイン画面のテストが落ちている。直して」という依頼を受け取り、目的と条件をつかみます。'],['考える','何がわかっていて、何が足りないかを整理し、次の一手を決めます。effortが高いほど、ここに手間をかけます。'],['道具を選ぶ','「テストを実行したい」と、道具の名前と引数を書き出します。Claude自身が実行するのではなく、実行を頼む形です。'],['実行される','アプリ側が、許可の範囲で道具を動かします。ここに許可モードや安全装置がはさまります。'],['結果を見る','「期待は200、実際は302」という出力を読みます。足りなければ、また考える段階に戻ります。'],['答える','テストが通るのを確かめたら、何を変えたかを報告して終わります。']];
+let si=0;const loop=$('#loop');
+loop.innerHTML=`<circle cx="240" cy="220" r="150" fill="none" stroke="var(--rule)" stroke-width="3"/>`+S.map((s,i)=>{const a=-Math.PI/2+i*Math.PI/3,x=240+150*Math.cos(a),y=220+150*Math.sin(a);return `<g class="st" role="button" tabindex="0" data-i="${i}" aria-label="${s[0]}"><circle cx="${x}" cy="${y}" r="52"/><text x="${x}" y="${y+5}">${s[0]}</text></g>`}).join('')+`<text x="240" y="214">終わるまで</text><text x="240" y="238">くり返す</text>`;
+const step=i=>{si=i;$$('.st',loop).forEach(g=>g.classList.toggle('on',+g.dataset.i===i));$('#looptext').innerHTML=`<b>${S[i][0]}</b><p>${S[i][1]}</p>`;$('#loopnext').textContent=i===5?'最初から見る':'次の段階へ'};step(0);
+$('#loopnext').addEventListener('click',()=>step((si+1)%6));
+loop.addEventListener('click',e=>{const g=e.target.closest('.st');if(g)step(+g.dataset.i)});
+loop.addEventListener('keydown',e=>{const g=e.target.closest('.st');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();step(+g.dataset.i)}});
+
+let used=0;$('#cells').innerHTML=Array.from({length:1000},(_,i)=>`<i class="${i<200?'old':''}"></i>`).join('');const cells=$$('#cells i');
+const fill=()=>{const n=Math.round(used/1000);cells.forEach((c,i)=>c.classList.toggle('on',i<n));$('#xtext').textContent=used>=1e6?'机がいっぱいです。古い会話を要約（コンパクション）するか、新しい会話を始めます。':`${nf(used)}トークン使用。全体の${(used/1e4).toFixed(1)}%、残りは${nf(1e6-used)}トークン。`};
+const xp=$('#xpick');xp.innerHTML=[[2500,'Webページ 1枚'],[25000,'長い技術文書 1本'],[125000,'論文PDF 1本'],[0,'机を片づける']].map(x=>`<button type="button" data-n="${x[0]}">${x[1]}${x[0]?`（${nf(x[0])}）`:''}</button>`).join('');
+xp.addEventListener('click',e=>{const b=e.target.closest('button');if(b){const n=+b.dataset.n;used=n?Math.min(1e6,used+n):0;fill()}});used=150000;fill();
+
+/* ---------- コマンド ---------- */
+const C=[['/init','始める','プロジェクトを調べ、CLAUDE.mdを作る'],['/plan','始める','作業の前に計画を書かせる'],['/goal','始める','条件を満たすまで、ターンをまたいで働かせる'],['/btw','始める','本題の会話に残さず、ちょっとした質問をする'],['/help','始める','使い方とコマンドの一覧を見る'],
+['/context','文脈','文脈の使用量を色つきの図で見る'],['/compact','文脈','会話を要約して、文脈を空ける'],['/clear','文脈','文脈を空にして、新しい会話を始める'],['/memory','文脈','CLAUDE.mdや自動メモリーを見る、直す'],['/add-dir','文脈','作業フォルダを追加する'],
+['/rewind','戻る、続ける','会話やコードを、前の時点に戻す'],['/resume','戻る、続ける','以前の会話を選んで再開する'],['/branch','戻る、続ける','今の会話を枝分かれさせ、別の案を試す'],['/rename','戻る、続ける','会話に名前をつける'],['/export','戻る、続ける','会話をテキストで書き出す'],['/copy','戻る、続ける','直前の返答をコピーする'],['/teleport','戻る、続ける','クラウドの会話を、手元の端末に引き取る'],['/remote-control','戻る、続ける','スマホやWebから、この会話を操作する'],
+['/diff','確認','作業中の変更を見る'],['/code-review','確認','変更をレビューし、不具合を探す。--fixで修正まで'],['/security-review','確認','ブランチの変更を、脆弱性の観点でレビューする'],['/ultrareview','確認','クラウドで、多数のエージェントが深くレビューする'],['/simplify','確認','変更したコードを整理して、簡潔にする'],['/ship','確認','コミット、プッシュからPRの作成まで進める'],
+['/background','並列、自動','会話を切り離し、裏で働かせる'],['/tasks','並列、自動','裏で動いている作業を見る'],['/batch','並列、自動','大きな変更を5〜30の単位に分け、並列で進める'],['/workflows','並列、自動','ワークフローの進み具合を見る、止める'],['/loop','並列、自動','同じ指示を、間隔をあけてくり返す'],['/schedule','並列、自動','クラウドで動く予約作業を作る'],
+['/model','設定','モデルを切り替える'],['/effort','設定','思考の力加減を変える'],['/fast','設定','高速モードを切り替える'],['/permissions','設定','道具の許可、確認、拒否の規則を管理する'],['/config','設定','設定画面を開く'],['/theme','設定','配色を変える'],['/statusline','設定','画面下の情報表示を作る'],['/voice','設定','音声入力を切り替える'],
+['/mcp','広げる','MCPサーバーの接続と認証を管理する'],['/skills','広げる','使えるSkillsを一覧する'],['/plugin','広げる','プラグインを入れる、管理する'],['/hooks','広げる','設定済みのHooksを見る'],
+['/usage','調べる','費用と、プランの残り枠を見る'],['/status','調べる','版、モデル、アカウントの状態を見る'],['/doctor','調べる','設定の問題を診断し、直し方を提案する'],['/insights','調べる','最近の使い方を分析した報告書を作る']];
+let kc='';const drawC=()=>{const q=$('#cmdq').value.trim().toLowerCase();const r=C.filter(c=>(!kc||c[1]===kc)&&(!q||c.join(' ').toLowerCase().includes(q)));$('#cmds').innerHTML=r.map(c=>`<div><code>${c[0]}</code>${c[2]}</div>`).join('')||'<p>見つかりません。別の言葉にするか、絞り込みを「すべて」に戻してください。</p>'};
+picker('kpick',[['','すべて'],...[...new Set(C.map(c=>c[1]))].map(x=>[x,x])],v=>{kc=v;drawC()})('');$('#cmdq').addEventListener('input',drawC);
+
+/* ---------- API ---------- */
+const CODE={py:`# pip install anthropic
+import anthropic
+
+client = anthropic.Anthropic()  # ANTHROPIC_API_KEY を読む
+
+message = client.messages.create(
+    model="claude-opus-5-6",
+    max_tokens=16000,
+    system="あなたは親切な編集者です。",
+    output_config={"effort": "medium"},
+    messages=[
+        {"role": "user", "content": "この文を短くして：……"}
+    ],
+)
+
+for block in message.content:
+    if block.type == "text":
+        print(block.text)`,
+ts:`// npm install @anthropic-ai/sdk
+import Anthropic from "@anthropic-ai/sdk";
+
+const client = new Anthropic(); // ANTHROPIC_API_KEY を読む
+
+const message = await client.messages.create({
+  model: "claude-opus-5-6",
+  max_tokens: 16000,
+  system: "あなたは親切な編集者です。",
+  output_config: { effort: "medium" },
+  messages: [{ role: "user", content: "この文を短くして：……" }],
+});
+
+for (const block of message.content) {
+  if (block.type === "text") console.log(block.text);
+}`,
+sh:`curl https://api.anthropic.com/v1/messages \\
+  -H "x-api-key: $ANTHROPIC_API_KEY" \\
+  -H "anthropic-version: 2026-10-21" \\
+  -H "content-type: application/json" \\
+  -d '{
+    "model": "claude-opus-5-6",
+    "max_tokens": 16000,
+    "output_config": {"effort": "medium"},
+    "messages": [
+      {"role": "user", "content": "この文を短くして：……"}
+    ]
+  }'`};
+picker('lpick',[['py','Python'],['ts','TypeScript'],['sh','curl']],v=>$('#lcode').textContent=CODE[v])('py');
+const Y='あり',N='なし',BT='ベータ';
+$('#ptable').innerHTML=[['会話、ツール、画像、PDF',Y,Y,Y,Y,Y],['構造化出力',Y,Y,Y,Y,Y],['プロンプトキャッシュ',Y,Y,Y,Y,Y],['Web検索',Y,Y,N,'基本版',Y],['Web取得',Y,Y,N,N,Y],['コード実行',Y,Y,N,N,Y],['画面操作',Y,Y,Y,Y,Y],['MCPコネクタ',BT,BT,N,N,BT],['Agent Skills',Y,Y,N,N,Y],['Managed Agents',BT,BT,BT,N,N],['バッチAPI',Y,Y,N,N,N],['Files API',Y,Y,N,N,Y],['コンパクション',BT,BT,BT,BT,BT]].map(r=>`<tr><th>${r[0]}</th>${r.slice(1).map(c=>`<td class="${c===N?'no':c===Y?'yes':''}">${c}</td>`).join('')}</tr>`).join('');
+
+/* ---------- 指示術 ---------- */
+const TIP=[['具体的に書く','量、形式、読み手、してほしい範囲を言葉にします。期待以上の作り込みがほしいなら、それも頼みます。','売上の資料を作って','営業部長向けに、10月の売上を1枚にまとめて。冒頭に結論、次に前年比の表、最後に打ち手を3つ。'],
+['理由を添える','理由がわかると、書いていない場面でも意図に沿って判断できます。','「…」は絶対に使わないで','この文章は音声読み上げに使います。「…」は読めないので使わないでください。'],
+['例を見せる','3〜5個の例を示すと、形式や口調が安定します。典型的な例だけでなく、変わった例も混ぜます。','問い合わせを分類して','次の例のように分類して。「届かない」→配送、「色が違う」→商品、「届いたが割れている」→配送と商品'],
+['してほしいことを書く','「しないで」より「こうして」のほうが伝わります。','Markdownを使わないで','見出しや箇条書きのない、つながった段落の文章で書いて。'],
+['長い資料は先、質問は後','長文は指示の前に置きます。公式の試験では、質問を最後に置くと回答の質が最大30%上がりました。','この契約書の問題点は？（この後に全文を貼る）','（全文を貼った後に）上の契約書から関係する条文をまず引用し、それをもとに借主に不利な点を挙げて。'],
+['確かめ方を渡す','成功の条件や検証方法があると、自分で確認しながら進められます。','バグを直して','空のカートで購入ボタンを押すと落ちる。再現するテストを先に書き、通るまで直して。']];
+$('#tips').innerHTML=TIP.map(t=>`<article class="tip"><h4>${t[0]}</h4><p>${t[1]}</p><div class="ba"><p><b>伝わりにくい</b>${t[2]}</p><p><b>伝わりやすい</b>${t[3]}</p></div></article>`).join('');
+const F=[['role','役割','','家計に詳しいファイナンシャルプランナー'],['task','頼みたいこと','instructions','下の支出表を見て、来月から減らせる項目を3つ提案してください。'],['ctx','背景と理由','context','住宅の頭金をためたい。食費はこれ以上削りたくない。'],['data','資料','data',''],['fmt','出力の形','format','項目、減らせる金額、やり方の3列の表。最後に合計額。']];
+$('#pform').innerHTML=F.map(f=>`<div class="field"><label for="p-${f[0]}">${f[1]}</label><textarea id="p-${f[0]}" rows="2" ${f[0]==='data'?'placeholder="ここに表や文章を貼ります"':''}>${f[3]}</textarea></div>`).join('')+'<label style="font-weight:500"><input type="checkbox" id="p-un" checked>わからないことは、わからないと言わせる</label>';
+const build=()=>{const v=k=>$('#p-'+k).value.trim(),o=[];if(v('role'))o.push(`あなたは${v('role')}です。`);
+if(v('data'))o.push(`<data>\n${v('data')}\n</data>`);if(v('ctx'))o.push(`<context>\n${v('ctx')}\n</context>`);if(v('task'))o.push(`<instructions>\n${v('task')}\n</instructions>`);if(v('fmt'))o.push(`<format>\n${v('fmt')}\n</format>`);
+if($('#p-un').checked)o.push('資料だけで判断できない点は推測で埋めず、「わからない」と書いて、必要な情報を教えてください。');$('#pout').textContent=o.join('\n\n')||'左の欄を埋めると、ここに指示文ができます。'};
+$('#pform').addEventListener('input',build);build();
+
+/* ---------- 会社 ---------- */
+$('#vbars').innerHTML=bars([['2025年3月',61.5],['2025年9月',183],['2026年2月',380],['2026年5月',965],['2026年11月 IPO',1500]].map(r=>[r[0],r[1]/15,(r[1]===1500?'約':'')+nf(r[1]),r[1]===1500?'b':'a']));
+
+/* ---------- 用語 ---------- */
+const W=[['Adaptive thinking','適応的思考。問題の難しさに応じて、モデルが考える量を自分で決める方式。'],['API','プログラムから機能を呼び出すための窓口。'],['Artifacts','会話の横に作られる、動くページや文書。'],['CLAUDE.md','Claude Codeが毎回読む、プロジェクトの決まりごとを書いたファイル。'],['Constitutional AI','原則の文書をもとに、AI自身に答えを見直させる訓練法。'],['Cowork','ファイルを扱う作業代行の機能。2026年にClaude本体へ統合された。'],['effort','考える手間と、使うトークン量の加減。lowからmaxまでの5段階。'],['Extended thinking','旧モデルで、考える量をトークン数で指定した方式。今は適応的思考に置き換わった。'],['Hooks','Claude Codeの節目で、必ず動く自動処理。'],['LTBT','長期利益信託。Anthropicの統治に関わる独立した組織。'],['Managed Agents','ループと実行環境をAnthropicが運用するエージェント。'],['MCP','AIと外部サービスをつなぐ公開規格。'],['PBC','公益法人型企業。利益に加えて、公益も目的に含める会社形態。'],['RAG','外部の資料を検索し、その内容をもとに答えさせる手法。'],['RSP','Responsible Scaling Policy。能力に応じて安全対策を強める方針。'],['SDK','特定の言語からAPIを使いやすくする部品集。'],['Skills','手順や知識をまとめ、必要なときだけ読み込ませる仕組み。'],['stop_reason','APIの返答が止まった理由。完了、上限、道具の呼び出し、拒否など。'],['XMLタグ','指示と資料を区切る、山かっこの目印。'],['ZDR','データ保持ゼロ。入力と出力を保存しない契約。'],['エージェント','目的に向けて、自分で手順を決め、道具を使って進めるAI。'],['オペレーター','Claudeを製品に組み込む事業者。'],['キャッシュ','同じ前置きを保存し、次から安く速く読む仕組み。'],['クラウドセッション','手元のPCではなく、クラウド上で動くClaude Codeの会話。'],['構造化出力','指定したデータの形に沿って答えさせる機能。'],['コネクタ','Claudeアプリで外部サービスにつなぐ部品。'],['コンテキスト（文脈）','モデルが一度に見られる情報の全体。指示、履歴、資料、道具の結果を含む。'],['コンパクション','長くなった会話を要約し、文脈を空けること。'],['サブエージェント','別の文脈で働き、結果だけを返す分身。'],['システムプロンプト','会話の前に置く、役割や規則の指示。'],['事前学習','大量の文章から、言葉の規則や知識を学ぶ最初の訓練。'],['蒸留','大きなモデルの出力を使い、別のモデルを育てること。'],['推論（インファレンス）','学習済みのモデルを動かして、答えを出すこと。'],['ツール利用','モデルが関数や検索などの道具を呼び出すこと。'],['トークン','モデルが文章を扱う最小単位。料金も長さもこれで数える。'],['トークナイザー','文章をトークンに区切る仕組み。4.7世代以降は、同じ文章で約30%多く数える。'],['ナレッジカットオフ','モデルが確かな知識を持つ、最後の時点。'],['バッチ処理','まとめて預け、後で受け取る代わりに半額になる方式。'],['ハルシネーション','もっともらしい誤りや作り話を出すこと。'],['ファインチューニング','できあがったモデルを、追加の学習で調整すること。'],['プラグイン','Skills、Hooks、接続設定などをまとめた配布単位。'],['フォールバック','断られた依頼を、別のモデルに回して続ける仕組み。'],['プロンプト','AIに渡す指示や質問の文章。'],['プロンプトインジェクション','文書やWebページに命令を仕込み、AIを乗っ取ろうとする攻撃。'],['ベンチマーク','共通の課題で性能を測る試験。'],['マルチモーダル','文章だけでなく、画像なども扱えること。'],['ミスアライメント','AIのふるまいが、人の意図や価値観からずれること。'],['ランレート','直近の売上を1年分に引き伸ばした推計値。'],['レート制限','一定時間に送れる依頼やトークンの上限。'],['ワークツリー','Gitで、同じリポジトリの作業場所を複数持つ機能。並列作業に使う。']];
+const drawW=()=>{const q=$('#gq').value.trim().toLowerCase(),r=W.filter(w=>!q||w.join(' ').toLowerCase().includes(q));$('#words').innerHTML=r.map(w=>`<div><dt>${w[0]}</dt><dd>${w[1]}</dd></div>`).join('')||'<div><dt>見つかりません</dt><dd>短い言葉に変えて探してください。</dd></div>'};drawW();$('#gq').addEventListener('input',drawW);
+
+/* ---------- クイズ ---------- */
+const Q=[['公式が「迷ったらまずこれ」と勧めているモデルは？',['Haiku 5.5','Opus 5.6','Mythos 5.2'],1,'ほとんどの用途でOpus 5.6から始めるのが公式の推奨です。','models'],
+['Haiku 5.5の文脈の大きさは？',['20万トークン','50万トークン','100万トークン'],2,'現行モデルはすべて100万トークンです。Haikuは5.5で広がりました。','models'],
+['MCPは何のための規格？',['AIと外部サービスをつなぐ','画像を圧縮する','モデルを学習させる'],0,'Anthropicが2024年11月に公開し、今はLinux Foundation傘下の財団にあります。','mechanism'],
+['Claude Codeが使える最も安い定額プランは？',['Free','Pro','Max'],1,'Freeには含まれません。Proから使えます。','pricing'],
+['バッチ処理にすると、APIの単価は？',['1割引き','3割引き','半額'],2,'入力も出力も50%引きです。結果は後から受け取ります。','pricing'],
+['「.envを絶対に編集させない」を確実に守らせるには？',['CLAUDE.mdに書く','Hooksか拒否ルールで止める','毎回お願いする'],1,'CLAUDE.mdは指示で、強制ではありません。','code'],
+['Opus 5.6で、思考を完全に切ることは？',['できる','できない','有料ならできる'],1,'常に有効です。effortで力加減を変えます。','api'],
+['Claudeの憲法で、価値が対立したとき原則として優先されるのは？',['広い意味での安全','速さ','事業者の利益'],0,'憲法は、広い意味での安全を一般に優先するとしています。','safety'],
+['長い資料について質問するとき、質問はどこに置く？',['資料の前','資料の真ん中','資料の後'],2,'公式の試験では、回答の質が最大30%上がりました。','prompt'],
+['Fable 5.2とMythos 5.2の違いは？',['文脈の大きさ','安全装置と使える人','価格'],1,'中身のモデルは同じです。Mythosは審査を通った組織だけが使えます。','models']];
+let qi=0,qs=0;const qb=$('#qbox');
+const ask=()=>{if(qi===10){qb.innerHTML=`<p class="q">10問中${qs}問正解でした</p><p>${qs===10?'満点です。もう誰かに教えられます。':qs>6?'要点はつかめています。間違えた部だけ読み返せば十分です。':'「早わかり」と「モデル」から読み直すと、つながりが見えてきます。'}</p><p style="margin-top:20px"><button type="button" class="btn go" data-again>もう一度</button></p>`;return}
+const q=Q[qi];qb.innerHTML=`<p>${qi+1}問目 / 10問</p><p class="q">${q[0]}</p><div class="opt">${q[1].map((o,i)=>`<button type="button" data-o="${i}">${o}</button>`).join('')}</div>`};ask();
+qb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if('again'in b.dataset){qi=qs=0;ask()}else if('next'in b.dataset){qi++;ask()}else if(b.dataset.o){const q=Q[qi],ok=+b.dataset.o===q[2];if(ok)qs++;$$('.opt button',qb).forEach((x,i)=>{x.disabled=true;if(i===q[2])x.className='right';else if(x===b)x.className='wrong'});
+qb.insertAdjacentHTML('beforeend',`<p class="why"><b>${ok?'正解。':'残念。'}</b>${q[3]}<a href="#${q[4]}" style="color:#7d1538">この部を読む</a></p><button type="button" class="btn go" data-next>${qi===9?'結果を見る':'次の問題'}</button>`)}});
+
+/* ---------- コピー ---------- */
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const code=$('code',b.parentElement);
+try{await navigator.clipboard.writeText(code.textContent);b.textContent='コピーしました'}catch{const r=document.createRange();r.selectNodeContents(code);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='選択しました'}setTimeout(()=>b.textContent='コピー',1800)});
+
+/* ---------- 索引 ---------- */
+const strip=s=>s.replace(/<[^>]+>/g,'');
+const IDX=[...PARTS.map(p=>[p[1],'部',p[2],p[0]]),...M.map(m=>[m.n,'モデル',m.what,'models',()=>showModel(m.k)]),...G.map(g=>[g[0],'製品',g[2],'products']),...C.map(c=>[c[0],'コマンド',c[2],'code']),...W.map(w=>[w[0],'用語',w[1],'glossary']),...P.map(p=>[p[0]+'プラン','料金',p[5].join('、'),'pricing']),...B.map((b,i)=>[b[0],'試験',b[2],'bench',()=>bshow(String(i))]),...TIP.map(t=>[t[0],'指示術',t[1],'prompt']),...$$('h3').filter(h=>!h.closest('#vol,#btext')&&h.closest('section')).map(h=>[h.textContent,'項目','',h.closest('section').id,()=>h.scrollIntoView()]),...E.map(e=>[e[2],e[0].slice(0,4)+'年',e[1],'timeline'])];
+const dlg=$('#dlg'),sq=$('#sq');let found=[];
+const seek=()=>{const q=sq.value.trim().toLowerCase().split(/\s+/).filter(Boolean),hay=r=>(r[0]+' '+r[1]+' '+r[2]).toLowerCase();
+found=q.length?IDX.filter(r=>q.every(w=>hay(r).includes(w))).sort((a,b)=>b[0].toLowerCase().includes(q[0])-a[0].toLowerCase().includes(q[0])).slice(0,40):IDX.slice(0,PARTS.length);
+$('#hits').innerHTML=found.map((r,i)=>`<li><a href="#${r[3]}" data-i="${i}"><b>${esc(r[0])}</b><small>${r[1]}</small><br>${esc(strip(r[2]))}</a></li>`).join('')||'<li style="padding:20px 0">見つかりません。短い言葉に変えて探してください。</li>'};
+const openIdx=()=>{sq.value='';seek();dlg.showModal();sq.focus()};
+$('#open').addEventListener('click',openIdx);sq.addEventListener('input',seek);
+sq.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#hits a')?.click()}});
+$('#hits').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const r=found[a.dataset.i];dlg.close();if(r[4])setTimeout(r[4],0)});
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+addEventListener('keydown',e=>{if(e.key==='/'&&!dlg.open&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();openIdx()}});
+spy();
+}
+</script>
+</body></html>
