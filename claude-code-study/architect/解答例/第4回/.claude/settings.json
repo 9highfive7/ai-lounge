@@ -1,0 +1,27 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__madoguchi__process_refund",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${PYTHON:-python3}\" \"$CLAUDE_PROJECT_DIR/.claude/hooks/refund_guard.py\"",
+            "onFailure": "block"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "mcp__madoguchi__get_customer",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${PYTHON:-python3}\" \"$CLAUDE_PROJECT_DIR/.claude/hooks/refund_guard.py\""
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "madoguchi": {
+      "command": "${PYTHON:-python3}",
+      "args": ["server.py"]
+    }
+  }
+}

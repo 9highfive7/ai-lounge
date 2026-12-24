@@ -1,0 +1,17 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["file", "vendor", "invoice_no", "issued_on", "due_on", "stated_total", "calculated_total", "conflict_detected", "doc_type", "doc_type_detail"],
+  "properties": {
+    "file": {"type": "string"},
+    "vendor": {"type": "string"},
+    "invoice_no": {"type": ["string", "null"], "description": "書かれていなければ null"},
+    "issued_on": {"type": ["string", "null"], "description": "YYYY-MM-DD。書かれていなければ null"},
+    "due_on": {"type": ["string", "null"], "description": "YYYY-MM-DD。書かれていなければ null。推測しない"},
+    "stated_total": {"type": ["integer", "null"], "description": "書類に書かれている税込合計（円）。概算しかなければ null"},
+    "calculated_total": {"type": ["integer", "null"], "description": "明細と消費税を足し直した税込合計（円）。明細がなければ null"},
+    "conflict_detected": {"type": "boolean", "description": "2つの合計が食い違うとき true"},
+    "doc_type": {"type": "string", "enum": ["invoice", "receipt", "other", "unclear"]},
+    "doc_type_detail": {"type": ["string", "null"], "description": "other か unclear のときだけ、どんな書類かを短く書く"}
+  }
+}

@@ -1,0 +1,7 @@
+[
+  {"file": "01_青葉印刷.txt", "vendor": "青葉印刷株式会社", "invoice_no": "AO-1182", "issued_on": "2026-11-10", "due_on": "2026-12-10", "stated_total": 52250, "calculated_total": 52250, "conflict_detected": false, "doc_type": "invoice", "doc_type_detail": null},
+  {"file": "02_みどり清掃.txt", "vendor": "みどり清掃サービス", "invoice_no": "2026-331", "issued_on": "2026-11-30", "due_on": "2027-01-31", "stated_total": 88000, "calculated_total": 88000, "conflict_detected": false, "doc_type": "invoice", "doc_type_detail": null},
+  {"file": "03_北町電機.txt", "vendor": "北町電機", "invoice_no": "K-0098", "issued_on": "2026-11-15", "due_on": "2026-12-31", "stated_total": 98360, "calculated_total": 96360, "conflict_detected": true, "doc_type": "invoice", "doc_type_detail": null},
+  {"file": "04_サクラ企画.txt", "vendor": "サクラ企画", "invoice_no": "SK-77", "issued_on": "2026-11-20", "due_on": null, "stated_total": 132000, "calculated_total": 132000, "conflict_detected": false, "doc_type": "invoice", "doc_type_detail": null},
+  {"file": "05_山川商店.txt", "vendor": "山川商店", "invoice_no": null, "issued_on": null, "due_on": null, "stated_total": null, "calculated_total": null, "conflict_detected": false, "doc_type": "other", "doc_type_detail": "請求額の概算を伝える電話のメモ"}
+]
